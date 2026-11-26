@@ -399,6 +399,25 @@
       .chart-container { height: 400px; }
     }
 
+    /* ===== 时间窗口控制条（两图联动） ===== */
+    .tw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 10px 0 4px; }
+    .tw-buttons { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .tw-btn { padding: 5px 12px; font-size: 12px; border: 1px solid #d5dce4; background: #fff; color: #555; border-radius: 20px; cursor: pointer; transition: all .15s; }
+    .tw-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .tw-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .tw-slider { flex: 1; min-width: 240px; user-select: none; -webkit-user-select: none; touch-action: none; }
+    .tw-track { position: relative; height: 34px; background: #eef2f6; border-radius: 17px; cursor: pointer; }
+    .tw-track::before { content: ''; position: absolute; left: 10px; right: 10px; top: 50%; height: 4px; transform: translateY(-50%); background: #d5dce4; border-radius: 2px; }
+    .tw-window { position: absolute; top: 4px; bottom: 4px; background: rgba(52,152,219,.18); border: 1.5px solid var(--blue); border-radius: 14px; cursor: grab; }
+    .tw-window:active { cursor: grabbing; }
+    .tw-handle { position: absolute; top: 50%; width: 22px; height: 22px; transform: translate(-50%,-50%); background: #fff; border: 2px solid var(--blue); border-radius: 50%; cursor: ew-resize; box-shadow: 0 1px 4px rgba(30,60,114,.25); z-index: 2; }
+    .tw-handle::after { content: ''; display: block; width: 7px; height: 8px; margin: 4px auto 0; background: var(--blue); clip-path: polygon(0 0,100% 50%,0 100%,100% 0); opacity: .85; }
+    .tw-labels { display: flex; justify-content: space-between; font-size: 11px; color: #8a93a0; margin-top: 2px; padding: 0 4px; }
+    .tw-stats { font-size: 12px; color: #555; background: #f8f9fb; border-left: 3px solid var(--blue); border-radius: 4px; padding: 8px 12px; margin-top: 6px; line-height: 1.9; }
+    .tw-stats b { font-weight: 600; color: #333; }
+    .tw-up { color: #c0392b; font-weight: 600; }
+    .tw-down { color: #1e8449; font-weight: 600; }
+
     /* ===== 表格 ===== */
     .table-wrap {
       overflow-x: auto;
@@ -864,8 +883,35 @@
       <!-- 走势图 -->
       <div class="section">
         <div class="section-title" id="chartTitle">创业板/红利走势与仓位对应图（月度）</div>
+        <div class="tw-bar">
+          <div class="tw-buttons" id="twButtons">
+            <button class="tw-btn active" data-range="all">全部</button>
+            <button class="tw-btn" data-range="6">近6月</button>
+            <button class="tw-btn" data-range="12">近1年</button>
+            <button class="tw-btn" data-range="36">近3年</button>
+            <button class="tw-btn" data-range="60">近5年</button>
+          </div>
+          <div class="tw-slider" id="twSlider">
+            <div class="tw-track" id="twTrack">
+              <div class="tw-window" id="twWindow">
+                <div class="tw-handle" id="twLeft"></div>
+                <div class="tw-handle" id="twRight"></div>
+              </div>
+            </div>
+            <div class="tw-labels"><span id="twStartLabel">—</span><span id="twEndLabel">—</span></div>
+          </div>
+        </div>
+        <div class="tw-stats" id="twStats">加载中…</div>
         <div class="chart-container">
           <canvas id="chart"></canvas>
+        </div>
+      </div>
+
+      <!-- 比值走势与买卖线（日频） -->
+      <div class="section">
+        <div class="section-title" id="ratioChartTitle">创业板÷红利比值走势与买卖线（日频）</div>
+        <div class="chart-container">
+          <canvas id="ratioChart"></canvas>
         </div>
       </div>
 
@@ -1292,6 +1338,7 @@
     let currentTab = 't0';
     let chartInstance = null;
     let returnChartInstance = null;
+    let ratioChartInstance = null;
 
     // ===== 实际卖出价录入（用户可改，FC+OSS 云端落库，刷新/换设备不丢） =====
     let T0_FC_API = null;        // FC 云端 API 地址（public/api_config.json 提供，与持仓系统同机制）
@@ -1769,8 +1816,9 @@
             tooltip: {
               callbacks: {
                 label: function(ctx) {
-                  if (ctx.datasetIndex === 0) return (currentTab === 'kcb' ? '科创50' : '创业板') + ': ' + ctx.parsed.y.toFixed(2);
-                  if (ctx.datasetIndex === 1) return '红利: ' + ctx.parsed.y.toFixed(2);
+                  const row = twRows[twStart + ctx.dataIndex];
+                  if (ctx.datasetIndex === 0) return (currentTab === 'kcb' ? '科创50' : '创业板') + ': ' + ctx.parsed.y.toFixed(1) + '（起点100，实际 ' + (row ? row.cyb_close.toFixed(0) : '—') + '）';
+                  if (ctx.datasetIndex === 1) return '红利: ' + ctx.parsed.y.toFixed(1) + '（起点100，实际 ' + (row ? row.hli_close.toFixed(0) : '—') + '）';
                   return '仓位: ' + ctx.parsed.y + '%';
                 }
               }
@@ -1787,7 +1835,7 @@
             y1: {
               type: 'linear',
               position: 'left',
-              title: { display: true, text: '指数点位', font: { size: 12 } },
+              title: { display: true, text: '归一化价格（窗口起点=100）', font: { size: 12 } },
               ticks: { color: '#666', font: { size: 11 } }
             },
             y2: {
@@ -1883,7 +1931,7 @@
             y: {
               type: 'linear',
               position: 'left',
-              title: { display: true, text: '累计净值（起点=1.0）', font: { size: 12 } },
+              title: { display: true, text: '窗口内净值（起点=1.0）', font: { size: 12 } },
               ticks: {
                 color: '#666',
                 font: { size: 11 },
@@ -1894,6 +1942,248 @@
         }
       });
     }
+
+    // 渲染比值走势与买卖线（日频，独立于价格/仓位图的比值坐标系）
+    function renderRatioChart(ratioDaily, buyTop, sellBottom) {
+      const ctx = document.getElementById('ratioChart').getContext('2d');
+      const idxName = currentTab === 'kcb' ? '科创50' : '创业板';
+      const titleEl = document.getElementById('ratioChartTitle');
+      if (!ratioDaily || ratioDaily.length === 0) {
+        titleEl.textContent = idxName + '÷红利比值走势与买卖线（日频数据缺失）';
+        return;
+      }
+      titleEl.textContent = idxName + '÷红利比值走势与买卖线（日频）';
+      const labels = ratioDaily.map(r => r[0]);
+      const ratios = ratioDaily.map(r => r[1]);
+      const yMin = Math.max(0, Math.min(buyTop, Math.min(...ratios)) - 0.04);
+      const yMax = Math.max(sellBottom, Math.max(...ratios)) + 0.04;
+
+      ratioChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: idxName + '÷红利比值',
+              data: ratios,
+              borderColor: '#1e3c72',
+              backgroundColor: 'rgba(30, 60, 114, 0.1)',
+              borderWidth: 1.5,
+              tension: 0.1,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: idxName + '买入线 ' + buyTop.toFixed(2) + '（比值≤线分批买入' + idxName + '）',
+              data: labels.map(() => buyTop),
+              borderColor: '#e74c3c',
+              borderDash: [6, 4],
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: false,
+              tension: 0
+            },
+            {
+              label: '红利买入线 ' + sellBottom.toFixed(2) + '（比值≥线分批卖出' + idxName + '买红利）',
+              data: labels.map(() => sellBottom),
+              borderColor: '#16a085',
+              borderDash: [6, 4],
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: false,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { font: { size: 12 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  if (ctx.datasetIndex === 0) return idxName + '÷红利: ' + ctx.parsed.y.toFixed(4);
+                  return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: {
+                maxTicksLimit: window.innerWidth < 768 ? 8 : 24,
+                maxRotation: 45,
+                font: { size: 11 }
+              }
+            },
+            y: {
+              type: 'linear',
+              position: 'left',
+              min: yMin,
+              max: yMax,
+              title: { display: true, text: '比值（' + idxName + '收盘价 ÷ 红利收盘价）', font: { size: 12 } },
+              ticks: { color: '#666', font: { size: 11 }, callback: v => v.toFixed(2) }
+            }
+          }
+        }
+      });
+    }
+
+    // ===== 时间窗口控制条（走势图与收益率图联动） =====
+    let twRows = [];        // 月度走势数据（monthly_chart）
+    let twRetRows = [];     // 收益率对比数据（return_comparison）
+    let twStart = 0, twEnd = 0;
+
+    function twLabelsArr() {
+      return twRows.length ? twRows.map(r => r.date) : twRetRows.map(r => r.date);
+    }
+
+    function twSetBtn(k) {
+      document.querySelectorAll('#twButtons .tw-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.range === String(k));
+      });
+    }
+
+    function twOnDataLoaded(monthly, comparison) {
+      twRows = monthly || [];
+      twRetRows = comparison || [];
+      twEnd = twLabelsArr().length - 1;
+      twStart = 0;
+      twSetBtn('all');
+      twApply();
+    }
+
+    function twApply() {
+      const labels = twLabelsArr();
+      if (!labels.length || twEnd <= twStart) {
+        if (labels.length) { twStart = 0; twEnd = labels.length - 1; } else return;
+      }
+      // 滑块 UI
+      const n = labels.length - 1;
+      const l = twStart / n * 100, r = twEnd / n * 100;
+      document.getElementById('twWindow').style.left = l + '%';
+      document.getElementById('twWindow').style.width = Math.max(1, r - l) + '%';
+      document.getElementById('twStartLabel').textContent = labels[twStart];
+      document.getElementById('twEndLabel').textContent = labels[twEnd];
+      // 两图联动：窗口变化时按窗口起点归一化重算曲线（走势图起点=100，收益率图起点=1.0）
+      const s0 = twStart, e0 = twEnd;
+      if (chartInstance && twRows.length && e0 < twRows.length) {
+        const w1 = twRows.slice(s0, e0 + 1);
+        const b1 = w1[0];
+        chartInstance.data.labels = w1.map(r => r.date);
+        chartInstance.data.datasets[0].data = w1.map(r => r.cyb_close / b1.cyb_close * 100);
+        chartInstance.data.datasets[1].data = w1.map(r => r.hli_close / b1.hli_close * 100);
+        chartInstance.data.datasets[2].data = w1.map(r => r.cyb_weight);
+        chartInstance.update('none');
+      }
+      if (returnChartInstance && twRetRows.length && e0 < twRetRows.length) {
+        const w2 = twRetRows.slice(s0, e0 + 1);
+        const b2 = w2[0];
+        returnChartInstance.data.labels = w2.map(r => r.date);
+        returnChartInstance.data.datasets[0].data = w2.map(r => r.strategy / b2.strategy);
+        returnChartInstance.data.datasets[1].data = w2.map(r => r.cyb / b2.cyb);
+        returnChartInstance.data.datasets[2].data = w2.map(r => r.hli / b2.hli);
+        returnChartInstance.update('none');
+      }
+      twRenderStats(labels);
+    }
+
+    function twRenderStats(labels) {
+      const el = document.getElementById('twStats');
+      if (!el) return;
+      const s = twStart, e = twEnd;
+      const idxName = currentTab === 'kcb' ? '科创50' : '创业板';
+      const pct = (v, signed) => (signed && v > 0 ? '+' : '') + (v * 100).toFixed(1) + '%';
+      const cls = v => v >= 0 ? 'tw-up' : 'tw-down';
+      let html = '';
+      if (twRows.length && s < twRows.length && e < twRows.length) {
+        const a = twRows[s], b = twRows[e];
+        const cybChg = b.cyb_close / a.cyb_close - 1, hliChg = b.hli_close / a.hli_close - 1;
+        html += `<b>${labels[s]} ~ ${labels[e]}</b>（${e - s + 1}个月）｜${idxName} <span class="${cls(cybChg)}">${pct(cybChg, true)}</span>（${a.cyb_close.toFixed(0)}→${b.cyb_close.toFixed(0)}）｜红利 <span class="${cls(hliChg)}">${pct(hliChg, true)}</span>（${a.hli_close.toFixed(0)}→${b.hli_close.toFixed(0)}）｜创业板仓位 <b>${(a.cyb_weight * 100).toFixed(0)}%→${(b.cyb_weight * 100).toFixed(0)}%</b><br>`;
+      }
+      if (twRetRows.length && s < twRetRows.length && e < twRetRows.length) {
+        const a = twRetRows[s], b = twRetRows[e];
+        const st = b.strategy / a.strategy - 1, cy = b.cyb / a.cyb - 1, hl = b.hli / a.hli - 1;
+        html += `区间收益：本策略 <span class="${cls(st)}">${pct(st, true)}</span>｜${idxName}指 <span class="${cls(cy)}">${pct(cy, true)}</span>｜中证红利 <span class="${cls(hl)}">${pct(hl, true)}</span>`;
+      }
+      el.innerHTML = html || '暂无数据';
+    }
+
+    (function twInitDrag() {
+      const track = document.getElementById('twTrack');
+      if (!track) return;
+      let mode = null, grabFrac = 0, startS = 0, startE = 0;
+      const MIN_SPAN = 2; // 最小窗口3个月
+
+      const fracOf = e => {
+        const rect = track.getBoundingClientRect();
+        return Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      };
+      const idxOf = e => Math.round(fracOf(e) * (twLabelsArr().length - 1));
+
+      track.addEventListener('pointerdown', e => {
+        if (!twLabelsArr().length) return;
+        const t = e.target;
+        if (t.id === 'twLeft') mode = 'left';
+        else if (t.id === 'twRight') mode = 'right';
+        else {
+          mode = 'move';
+          const idx = idxOf(e);
+          const span = twEnd - twStart;
+          if (idx < twStart || idx > twEnd) {
+            // 窗口外点击：平移窗口使点击点成为窗口中心
+            let s0 = Math.round(idx - span / 2);
+            s0 = Math.max(0, Math.min(s0, twLabelsArr().length - 1 - span));
+            twStart = s0; twEnd = s0 + span;
+            twSetBtn('custom');
+            twApply();
+          }
+          grabFrac = fracOf(e);
+          startS = twStart; startE = twEnd;
+        }
+        track.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+
+      track.addEventListener('pointermove', e => {
+        if (!mode) return;
+        const n = twLabelsArr().length - 1;
+        if (mode === 'left') {
+          twStart = Math.max(0, Math.min(idxOf(e), twEnd - MIN_SPAN));
+        } else if (mode === 'right') {
+          twEnd = Math.min(n, Math.max(idxOf(e), twStart + MIN_SPAN));
+        } else {
+          const d = Math.round(fracOf(e) * n - grabFrac * n);
+          const span = startE - startS;
+          let s0 = Math.max(0, Math.min(startS + d, n - span));
+          twStart = s0; twEnd = s0 + span;
+        }
+        twSetBtn('custom');
+        twApply();
+      });
+
+      const up = () => { mode = null; };
+      track.addEventListener('pointerup', up);
+      track.addEventListener('pointercancel', up);
+    })();
+
+    document.getElementById('twButtons').addEventListener('click', e => {
+      const b = e.target.closest('.tw-btn');
+      if (!b) return;
+      const labels = twLabelsArr();
+      if (!labels.length) return;
+      const k = b.dataset.range;
+      twEnd = labels.length - 1;
+      if (k === 'all') twStart = 0;
+      else twStart = Math.max(0, twEnd - (parseInt(k, 10) - 1));
+      twSetBtn(k);
+      twApply();
+    });
 
     // 渲染历年收益表（桌面端）
     function renderYearlyTable(yearly) {
@@ -2034,9 +2324,11 @@
       renderMetrics(data.since_use_metrics);
       renderStatus(data.current_status, data.zone_stats, data.strategy_config);
       renderChart(data.monthly_chart);
+      renderRatioChart(data.ratio_daily, buyTop, sellBottom);
       if (data.return_comparison && data.return_comparison.length > 0) {
         renderReturnChart(data.return_comparison);
       }
+      twOnDataLoaded(data.monthly_chart, data.return_comparison || []);
       renderYearlyTable(data.yearly_returns);
       renderYearlyMobile(data.yearly_returns);
       renderTiers(data.strategy_config);
@@ -3168,6 +3460,7 @@
       // 销毁旧图表
       if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
       if (returnChartInstance) { returnChartInstance.destroy(); returnChartInstance = null; }
+      if (ratioChartInstance) { ratioChartInstance.destroy(); ratioChartInstance = null; }
 
       const isT0 = tab === 't0';
       const isCybT0 = tab === 'cybt0';

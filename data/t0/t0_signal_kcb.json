@@ -1,0 +1,22 @@
+{
+  "date": "2026-08-08",
+  "generated_at": "2026-08-08T06:37:40.744Z",
+  "phase": "非竞价时段(参考价)",
+  "signal": {
+    "open": 1.788,
+    "prev_close": 1.794,
+    "gap_pct": -0.33,
+    "buy_p": 1.77,
+    "sell_p": 1.813,
+    "shares": 279600,
+    "buy_amt": 494892,
+    "sell_amt": 506915,
+    "skip": false,
+    "skip_reason": "",
+    "settle_time": "14:00",
+    "current_price": 1.84,
+    "high": 1.844,
+    "low": 1.78,
+    "quote_time": "20260807161443"
+  }
+}

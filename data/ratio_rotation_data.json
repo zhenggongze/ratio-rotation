@@ -2,8 +2,8 @@
   "meta": {
     "version": "1.1",
     "created_at": "2026-08-01 21:34:48",
-    "last_updated": "2026-09-28 16:00:58",
-    "record_count": 2975
+    "last_updated": "2026-11-26 16:01:07",
+    "record_count": 3013
   },
   "state": {
     "current_weight": 0,
@@ -62577,6 +62577,842 @@
       "data_ok": 1,
       "created_at": "2026-09-28 16:00:58",
       "percentile": 0.7515966386554622
+    },
+    {
+      "date": "2026-09-29",
+      "ratio": 0.5789,
+      "cyb_open": 3136.53,
+      "cyb_close": 3142.56,
+      "hli_open": 5432.77,
+      "hli_close": 5428.67,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.0018349549803499121,
+      "cyb_ret": 0.0008726614901490848,
+      "hli_ret": -0.002009338921979631,
+      "asset_value": 22734136.721942987,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-09-29 16:01:02",
+      "percentile": 0.7600806451612904
+    },
+    {
+      "date": "2026-09-30",
+      "ratio": 0.5707,
+      "cyb_open": 3164.7,
+      "cyb_close": 3135.28,
+      "hli_open": 5427.48,
+      "hli_close": 5493.34,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.012087243328125608,
+      "cyb_ret": -0.0023165826587240312,
+      "hli_ret": 0.01191267842768129,
+      "asset_value": 23008929.764355987,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-09-30 16:00:57",
+      "percentile": 0.7269062814914343
+    },
+    {
+      "date": "2026-10-08",
+      "ratio": 0.5466,
+      "cyb_open": 3140.46,
+      "cyb_close": 3036.66,
+      "hli_open": 5500.65,
+      "hli_close": 5556.01,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.011583195460754592,
+      "cyb_ret": -0.03145492587583898,
+      "hli_ret": 0.011408359941310842,
+      "asset_value": 23275446.695159297,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-08 16:00:59",
+      "percentile": 0.6269308260577569
+    },
+    {
+      "date": "2026-10-09",
+      "ratio": 0.5433,
+      "cyb_open": 3021.33,
+      "cyb_close": 3043.33,
+      "hli_open": 5562.17,
+      "hli_close": 5601.34,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.008333529374439985,
+      "cyb_ret": 0.0021964921986656893,
+      "hli_ret": 0.008158732615672015,
+      "asset_value": 23469413.31389662,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-09 16:01:05",
+      "percentile": 0.6163141993957704
+    },
+    {
+      "date": "2026-10-12",
+      "ratio": 0.5275,
+      "cyb_open": 3023.51,
+      "cyb_close": 2963.82,
+      "hli_open": 5612.23,
+      "hli_close": 5618.87,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.0033045509064981715,
+      "cyb_ret": -0.026125986994509187,
+      "hli_ret": 0.003129608272306239,
+      "asset_value": 23546969.184938036,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-12 16:01:02",
+      "percentile": 0.5808724832214766
+    },
+    {
+      "date": "2026-10-13",
+      "ratio": 0.525,
+      "cyb_open": 2899.15,
+      "cyb_close": 2958.34,
+      "hli_open": 5610.45,
+      "hli_close": 5635.07,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.0030574835119789867,
+      "cyb_ret": -0.001848965186819762,
+      "hli_ret": 0.0028831419840644745,
+      "asset_value": 23618963.654978063,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-13 16:01:08",
+      "percentile": 0.5773230459577323
+    },
+    {
+      "date": "2026-10-14",
+      "ratio": 0.5053,
+      "cyb_open": 2943.01,
+      "cyb_close": 2866.76,
+      "hli_open": 5620.43,
+      "hli_close": 5672.93,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.006892788362990343,
+      "cyb_ret": -0.030956549957070534,
+      "hli_ret": 0.006718638810165656,
+      "asset_value": 23781764.17280499,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-14 16:01:06",
+      "percentile": 0.545271629778672
+    },
+    {
+      "date": "2026-10-15",
+      "ratio": 0.5028,
+      "cyb_open": 2776.92,
+      "cyb_close": 2783.17,
+      "hli_open": 5630.3,
+      "hli_close": 5535.58,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.024038183398355284,
+      "cyb_ret": -0.029158352983856384,
+      "hli_ret": -0.02421147449378014,
+      "asset_value": 23210093.764082666,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-15 16:01:08",
+      "percentile": 0.5403955749245726
+    },
+    {
+      "date": "2026-10-16",
+      "ratio": 0.4968,
+      "cyb_open": 2831.89,
+      "cyb_close": 2772.38,
+      "hli_open": 5544.6,
+      "hli_close": 5580.71,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.008327601581389121,
+      "cyb_ret": -0.003876874211780068,
+      "hli_ret": 0.008152713898091912,
+      "asset_value": 23403378.17761663,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-16 16:01:07",
+      "percentile": 0.528485254691689
+    },
+    {
+      "date": "2026-10-19",
+      "ratio": 0.4884,
+      "cyb_open": 2760.35,
+      "cyb_close": 2746.29,
+      "hli_open": 5560.11,
+      "hli_close": 5623.37,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.00781814730690944,
+      "cyb_ret": -0.00941068684668056,
+      "hli_ret": 0.007644188642663696,
+      "asset_value": 23586349.235688545,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-19 16:01:03",
+      "percentile": 0.509212730318258
+    },
+    {
+      "date": "2026-10-20",
+      "ratio": 0.4931,
+      "cyb_open": 2732.68,
+      "cyb_close": 2739.2,
+      "hli_open": 5613.79,
+      "hli_close": 5555.54,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.011887856293369303,
+      "cyb_ret": -0.002581664718584009,
+      "hli_ret": -0.012062162013170008,
+      "asset_value": 23305958.10548946,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-20 16:01:00",
+      "percentile": 0.521768251841929
+    },
+    {
+      "date": "2026-10-21",
+      "ratio": 0.4901,
+      "cyb_open": 2746.84,
+      "cyb_close": 2694.71,
+      "hli_open": 5549.82,
+      "hli_close": 5498,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.01018280559757001,
+      "cyb_ret": -0.0162419684579439,
+      "hli_ret": -0.010357229000241164,
+      "asset_value": 23068638.06483615,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-21 16:01:04",
+      "percentile": 0.5142283227318379
+    },
+    {
+      "date": "2026-10-22",
+      "ratio": 0.4767,
+      "cyb_open": 2687.94,
+      "cyb_close": 2576.9,
+      "hli_open": 5496.21,
+      "hli_close": 5405.75,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.016604282336434073,
+      "cyb_ret": -0.04371899016962866,
+      "hli_ret": -0.016778828664969048,
+      "asset_value": 22685599.8852906,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-22 16:01:04",
+      "percentile": 0.4866131191432396
+    },
+    {
+      "date": "2026-10-23",
+      "ratio": 0.4972,
+      "cyb_open": 2534.16,
+      "cyb_close": 2684.1,
+      "hli_open": 5377.22,
+      "hli_close": 5398.82,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.0011082866054590301,
+      "cyb_ret": 0.04160037254064952,
+      "hli_ret": -0.001281968274522538,
+      "asset_value": 22660457.73880093,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-23 16:01:02",
+      "percentile": 0.5299431247909
+    },
+    {
+      "date": "2026-10-26",
+      "ratio": 0.4827,
+      "cyb_open": 2645.74,
+      "cyb_close": 2638.23,
+      "hli_open": 5378.41,
+      "hli_close": 5465.01,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.012434029558369808,
+      "cyb_ret": -0.01708952721582646,
+      "hli_ret": 0.012260086463338427,
+      "asset_value": 22942218.54013137,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-26 16:01:03",
+      "percentile": 0.49698996655518396
+    },
+    {
+      "date": "2026-10-27",
+      "ratio": 0.4635,
+      "cyb_open": 2661.71,
+      "cyb_close": 2548.15,
+      "hli_open": 5454.16,
+      "hli_close": 5497.74,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.0061632666089894705,
+      "cyb_ret": -0.034144104191067504,
+      "hli_ret": 0.005989010084153534,
+      "asset_value": 23083617.549595904,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-27 16:01:01",
+      "percentile": 0.46004680708793044
+    },
+    {
+      "date": "2026-10-28",
+      "ratio": 0.4791,
+      "cyb_open": 2593.15,
+      "cyb_close": 2634.76,
+      "hli_open": 5504.29,
+      "hli_close": 5499.33,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.0004640209445947452,
+      "cyb_ret": 0.0339893648333105,
+      "hli_ret": 0.0002892097480056144,
+      "asset_value": 23094328.831615932,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-28 16:01:05",
+      "percentile": 0.4913101604278075
+    },
+    {
+      "date": "2026-10-29",
+      "ratio": 0.4539,
+      "cyb_open": 2596.22,
+      "cyb_close": 2517.59,
+      "hli_open": 5504.76,
+      "hli_close": 5546.77,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.008801280987216664,
+      "cyb_ret": -0.04447084364420295,
+      "hli_ret": 0.008626505410659124,
+      "asset_value": 23297588.508874163,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-29 16:01:07",
+      "percentile": 0.4393585031740728
+    },
+    {
+      "date": "2026-10-30",
+      "ratio": 0.4316,
+      "cyb_open": 2434.8,
+      "cyb_close": 2413.63,
+      "hli_open": 5537.9,
+      "hli_close": 5592.45,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.008409747460348171,
+      "cyb_ret": -0.04129345922092165,
+      "hli_ret": 0.00823542349872075,
+      "asset_value": 23493515.344668902,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-10-30 16:01:00",
+      "percentile": 0.4051436205744823
+    },
+    {
+      "date": "2026-11-02",
+      "ratio": 0.44,
+      "cyb_open": 2439.08,
+      "cyb_close": 2458.7,
+      "hli_open": 5570.54,
+      "hli_close": 5587.66,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.0006825927870155457,
+      "cyb_ret": 0.018673118912177822,
+      "hli_ret": -0.0008565119044425806,
+      "asset_value": 23477478.840552993,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-02 16:01:05",
+      "percentile": 0.4160267111853089
+    },
+    {
+      "date": "2026-11-03",
+      "ratio": 0.4275,
+      "cyb_open": 2429.77,
+      "cyb_close": 2391.65,
+      "hli_open": 5578.69,
+      "hli_close": 5594.87,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.0014646662438528857,
+      "cyb_ret": -0.02727050880546622,
+      "hli_ret": 0.0012903433637694306,
+      "asset_value": 23511865.51130152,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-03 16:01:06",
+      "percentile": 0.3951935914552737
+    },
+    {
+      "date": "2026-11-04",
+      "ratio": 0.4552,
+      "cyb_open": 2399.46,
+      "cyb_close": 2544.73,
+      "hli_open": 5584.61,
+      "hli_close": 5590.82,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.0005495944258007146,
+      "cyb_ret": 0.06400602094788121,
+      "hli_ret": -0.0007238774091266054,
+      "asset_value": 23498943.521076333,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-04 16:01:04",
+      "percentile": 0.44144144144144143
+    },
+    {
+      "date": "2026-11-05",
+      "ratio": 0.4652,
+      "cyb_open": 2493.73,
+      "cyb_close": 2566.8,
+      "hli_open": 5554.84,
+      "hli_close": 5517.81,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.012885427772953983,
+      "cyb_ret": 0.008672825800772666,
+      "hli_ret": -0.013058907280148357,
+      "asset_value": 23196149.58159478,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-05 16:01:03",
+      "percentile": 0.46330887258172115
+    },
+    {
+      "date": "2026-11-06",
+      "ratio": 0.4456,
+      "cyb_open": 2438.72,
+      "cyb_close": 2465.23,
+      "hli_open": 5475.83,
+      "hli_close": 5532.07,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.0027576334273176073,
+      "cyb_ret": -0.03957067165342065,
+      "hli_ret": 0.0025843586495366555,
+      "asset_value": 23260116.059066046,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-06 16:01:02",
+      "percentile": 0.4221407135711904
+    },
+    {
+      "date": "2026-11-09",
+      "ratio": 0.442,
+      "cyb_open": 2494.63,
+      "cyb_close": 2458.56,
+      "hli_open": 5527.36,
+      "hli_close": 5561.92,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.0055702647658426585,
+      "cyb_ret": -0.0027056299006583684,
+      "hli_ret": 0.005395810248243427,
+      "asset_value": 23389681.063999273,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-09 16:01:12",
+      "percentile": 0.41933333333333334
+    },
+    {
+      "date": "2026-11-10",
+      "ratio": 0.4511,
+      "cyb_open": 2518.44,
+      "cyb_close": 2494.4,
+      "hli_open": 5542.58,
+      "hli_close": 5529.32,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.005687289269983853,
+      "cyb_ret": 0.01457763894312114,
+      "hli_ret": -0.005861285311547171,
+      "asset_value": 23256657.181855645,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-10 16:01:12",
+      "percentile": 0.43218927024325227
+    },
+    {
+      "date": "2026-11-11",
+      "ratio": 0.4655,
+      "cyb_open": 2490.1,
+      "cyb_close": 2572.07,
+      "hli_open": 5524.29,
+      "hli_close": 5525.1,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.000588759816500084,
+      "cyb_ret": 0.03113774855676721,
+      "hli_ret": -0.0007632041553028435,
+      "asset_value": 23242964.59664085,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-11 16:01:03",
+      "percentile": 0.4643570952698201
+    },
+    {
+      "date": "2026-11-12",
+      "ratio": 0.4569,
+      "cyb_open": 2559.16,
+      "cyb_close": 2509.43,
+      "hli_open": 5510.87,
+      "hli_close": 5492.27,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.005767820420114589,
+      "cyb_ret": -0.024353925048696268,
+      "hli_ret": -0.0059419739009248795,
+      "asset_value": 23108903.350816347,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-12 16:00:59",
+      "percentile": 0.4468864468864469
+    },
+    {
+      "date": "2026-11-13",
+      "ratio": 0.4402,
+      "cyb_open": 2525.39,
+      "cyb_close": 2426.08,
+      "hli_open": 5486.99,
+      "hli_close": 5510.92,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.003570116886645547,
+      "cyb_ret": -0.033214714098420695,
+      "hli_ret": 0.0033956815670022067,
+      "asset_value": 23191404.836900957,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-13 16:01:09",
+      "percentile": 0.41577896138482023
+    },
+    {
+      "date": "2026-11-16",
+      "ratio": 0.4151,
+      "cyb_open": 2395.52,
+      "cyb_close": 2320.02,
+      "hli_open": 5496.74,
+      "hli_close": 5589.29,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.014395009953686255,
+      "cyb_ret": -0.04371661280749195,
+      "hli_ret": 0.014220856045814578,
+      "asset_value": 23525245.340368114,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-16 16:01:02",
+      "percentile": 0.36605657237936773
+    },
+    {
+      "date": "2026-11-17",
+      "ratio": 0.4116,
+      "cyb_open": 2299.97,
+      "cyb_close": 2292.2,
+      "hli_open": 5563.99,
+      "hli_close": 5568.61,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.0035261204343556285,
+      "cyb_ret": -0.011991275937276447,
+      "hli_ret": -0.0036999332652269956,
+      "asset_value": 23442292.492050212,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-17 16:01:07",
+      "percentile": 0.3556220891550233
+    },
+    {
+      "date": "2026-11-18",
+      "ratio": 0.4147,
+      "cyb_open": 2306.12,
+      "cyb_close": 2311.62,
+      "hli_open": 5563.78,
+      "hli_close": 5573.61,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.0010723418682210273,
+      "cyb_ret": 0.008472210103830369,
+      "hli_ret": 0.0008978901377543202,
+      "asset_value": 23467430.64377652,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-18 16:01:06",
+      "percentile": 0.3641503159294978
+    },
+    {
+      "date": "2026-11-19",
+      "ratio": 0.4134,
+      "cyb_open": 2290.21,
+      "cyb_close": 2293.34,
+      "hli_open": 5564.34,
+      "hli_close": 5548.05,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.004411583977247724,
+      "cyb_ret": -0.007907874131561354,
+      "hli_ret": -0.00458589675273291,
+      "asset_value": 23363902.102761265,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-19 16:01:05",
+      "percentile": 0.3603723404255319
+    },
+    {
+      "date": "2026-11-20",
+      "ratio": 0.4,
+      "cyb_open": 2244.06,
+      "cyb_close": 2212.13,
+      "hli_open": 5518.25,
+      "hli_close": 5529.78,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.003119383572921297,
+      "cyb_ret": -0.03541123426966786,
+      "hli_ret": -0.003293048909076224,
+      "asset_value": 23291021.13034257,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-20 16:01:03",
+      "percentile": 0.2944499833831838
+    },
+    {
+      "date": "2026-11-23",
+      "ratio": 0.4152,
+      "cyb_open": 2195.52,
+      "cyb_close": 2280.2,
+      "hli_open": 5496.37,
+      "hli_close": 5492.17,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.006627807317688195,
+      "cyb_ret": 0.030771247621070863,
+      "hli_ret": -0.006801355569299283,
+      "asset_value": 23136652.730058454,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-23 16:01:09",
+      "percentile": 0.36710963455149503
+    },
+    {
+      "date": "2026-11-24",
+      "ratio": 0.4183,
+      "cyb_open": 2368.7,
+      "cyb_close": 2278.99,
+      "hli_open": 5467.87,
+      "hli_close": 5447.88,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.007890377125923331,
+      "cyb_ret": -0.0005306552056837388,
+      "hli_ret": -0.008064207772155663,
+      "asset_value": 22954095.81458677,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-24 16:01:00",
+      "percentile": 0.37263367651942875
+    },
+    {
+      "date": "2026-11-25",
+      "ratio": 0.4026,
+      "cyb_open": 2233.18,
+      "cyb_close": 2183.58,
+      "hli_open": 5436.9,
+      "hli_close": 5423.75,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": -0.004254994603405393,
+      "cyb_ret": -0.041865036704856085,
+      "hli_ret": -0.004429245871788723,
+      "asset_value": 22856426.260769654,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-25 16:01:08",
+      "percentile": 0.3097609561752988
+    },
+    {
+      "date": "2026-11-26",
+      "ratio": 0.3996,
+      "cyb_open": 2213.12,
+      "cyb_close": 2189.82,
+      "hli_open": 5428.16,
+      "hli_close": 5480.15,
+      "cyb_weight": 0,
+      "hli_weight": 1,
+      "action": "HOLD",
+      "action_tiers": 0,
+      "action_amount": 0,
+      "exec_date": null,
+      "daily_ret": 0.010573454522840198,
+      "cyb_ret": 0.0028576924133763004,
+      "hli_ret": 0.010398709380041504,
+      "asset_value": 23098097.644392554,
+      "signal_note": "滞回带内不操作",
+      "data_ok": 1,
+      "created_at": "2026-11-26 16:01:07",
+      "percentile": 0.2917358114835712
     }
   ],
   "yearly_stats": [
@@ -62594,7 +63430,7 @@
       "hli_bh_ret": 0.5407065571866372,
       "cyb_bh_ret": 0.042520697920857664,
       "summary": "无调仓 仓位0%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2015,
@@ -62610,7 +63446,7 @@
       "hli_bh_ret": 0.2213264625339515,
       "cyb_bh_ret": 0.8528783279877987,
       "summary": "无调仓 仓位0%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2016,
@@ -62626,7 +63462,7 @@
       "hli_bh_ret": -0.006087842026033852,
       "cyb_bh_ret": -0.2124167081453412,
       "summary": "无调仓 仓位0%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2017,
@@ -62642,7 +63478,7 @@
       "hli_bh_ret": 0.16389583027095878,
       "cyb_bh_ret": -0.10727236146094121,
       "summary": "无调仓 仓位0%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2018,
@@ -62658,7 +63494,7 @@
       "hli_bh_ret": -0.20661568873964042,
       "cyb_bh_ret": -0.2933577521710238,
       "summary": "8次买入 仓位0%→65%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2019,
@@ -62674,7 +63510,7 @@
       "hli_bh_ret": 0.17499239267050348,
       "cyb_bh_ret": 0.4633514734689326,
       "summary": "5次买入 仓位65%→100%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2020,
@@ -62690,7 +63526,7 @@
       "hli_bh_ret": 0.020541450426262875,
       "cyb_bh_ret": 0.6184798515011933,
       "summary": "5次卖出 仓位100%→65%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2021,
@@ -62706,7 +63542,7 @@
       "hli_bh_ret": 0.12980909980027344,
       "cyb_bh_ret": 0.07945197557852857,
       "summary": "6次卖出 仓位60%→0%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2022,
@@ -62722,7 +63558,7 @@
       "hli_bh_ret": -0.06579097095259423,
       "cyb_bh_ret": -0.27795317090640803,
       "summary": "无调仓 仓位0%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2023,
@@ -62738,7 +63574,7 @@
       "hli_bh_ret": 0.0023982508300086636,
       "cyb_bh_ret": -0.19735752139682838,
       "summary": "无调仓 仓位0%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2024,
@@ -62754,7 +63590,7 @@
       "hli_bh_ret": 0.11163336314153183,
       "cyb_bh_ret": 0.15392564989261404,
       "summary": "8次买入 仓位0%→100%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2025,
@@ -62770,23 +63606,23 @@
       "hli_bh_ret": 0.0061771163341675095,
       "cyb_bh_ret": 0.5546043033485049,
       "summary": "无调仓 仓位100%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     },
     {
       "year": 2026,
-      "annual_ret": 0.1685237598798628,
+      "annual_ret": 0.18505266154744238,
       "max_drawdown": -0.11350707760211755,
       "asset_start": 19491199.33137068,
-      "asset_end": 22775929.527261134,
-      "avg_weight": 0.38085714285714306,
+      "asset_end": 23098097.644392554,
+      "avg_weight": 0.3129107981220659,
       "buy_count": 0,
       "sell_count": 12,
-      "cyb_ret": -0.046965732204479416,
-      "hli_ret": -0.015478396849299081,
-      "hli_bh_ret": -0.015478396849299081,
-      "cyb_bh_ret": -0.046965732204479416,
+      "cyb_ret": -0.33532065522737386,
+      "hli_ret": -0.008139189737055519,
+      "hli_bh_ret": -0.008139189737055519,
+      "cyb_bh_ret": -0.33532065522737386,
       "summary": "12次卖出 仓位100%→0%",
-      "updated_at": "2026-09-28 16:00:58"
+      "updated_at": "2026-11-26 16:01:07"
     }
   ],
   "trade_log": [
@@ -64879,6 +65715,1336 @@
       "result": 1,
       "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
       "created_at": "2026-09-28 16:00:58"
+    },
+    {
+      "check_time": "2026-09-29 16:01:02",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-09-29 16:01:02"
+    },
+    {
+      "check_time": "2026-09-29 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-09-29 16:01:02"
+    },
+    {
+      "check_time": "2026-09-29 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-09-29 16:01:02"
+    },
+    {
+      "check_time": "2026-09-29 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-09-29 16:01:02"
+    },
+    {
+      "check_time": "2026-09-29 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-09-29 16:01:02"
+    },
+    {
+      "check_time": "2026-09-30 16:00:57",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-09-30 16:00:57"
+    },
+    {
+      "check_time": "2026-09-30 16:00:57",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-09-30 16:00:57"
+    },
+    {
+      "check_time": "2026-09-30 16:00:57",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-09-30 16:00:57"
+    },
+    {
+      "check_time": "2026-09-30 16:00:57",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-09-30 16:00:57"
+    },
+    {
+      "check_time": "2026-09-30 16:00:57",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-09-30 16:00:57"
+    },
+    {
+      "check_time": "2026-10-08 16:00:59",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-08 16:00:59"
+    },
+    {
+      "check_time": "2026-10-08 16:00:59",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-08 16:00:59"
+    },
+    {
+      "check_time": "2026-10-08 16:00:59",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-08 16:00:59"
+    },
+    {
+      "check_time": "2026-10-08 16:00:59",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-08 16:00:59"
+    },
+    {
+      "check_time": "2026-10-08 16:00:59",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-08 16:00:59"
+    },
+    {
+      "check_time": "2026-10-09 16:01:05",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-09 16:01:05"
+    },
+    {
+      "check_time": "2026-10-09 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-09 16:01:05"
+    },
+    {
+      "check_time": "2026-10-09 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-09 16:01:05"
+    },
+    {
+      "check_time": "2026-10-09 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-09 16:01:05"
+    },
+    {
+      "check_time": "2026-10-09 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-09 16:01:05"
+    },
+    {
+      "check_time": "2026-10-12 16:01:02",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-12 16:01:02"
+    },
+    {
+      "check_time": "2026-10-12 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-12 16:01:02"
+    },
+    {
+      "check_time": "2026-10-12 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-12 16:01:02"
+    },
+    {
+      "check_time": "2026-10-12 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-12 16:01:02"
+    },
+    {
+      "check_time": "2026-10-12 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-12 16:01:02"
+    },
+    {
+      "check_time": "2026-10-13 16:01:08",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-13 16:01:08"
+    },
+    {
+      "check_time": "2026-10-13 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-13 16:01:08"
+    },
+    {
+      "check_time": "2026-10-13 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-13 16:01:08"
+    },
+    {
+      "check_time": "2026-10-13 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-13 16:01:08"
+    },
+    {
+      "check_time": "2026-10-13 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-13 16:01:08"
+    },
+    {
+      "check_time": "2026-10-14 16:01:06",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-14 16:01:06"
+    },
+    {
+      "check_time": "2026-10-14 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-14 16:01:06"
+    },
+    {
+      "check_time": "2026-10-14 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-14 16:01:06"
+    },
+    {
+      "check_time": "2026-10-14 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-14 16:01:06"
+    },
+    {
+      "check_time": "2026-10-14 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-14 16:01:06"
+    },
+    {
+      "check_time": "2026-10-15 16:01:08",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-15 16:01:08"
+    },
+    {
+      "check_time": "2026-10-15 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-15 16:01:08"
+    },
+    {
+      "check_time": "2026-10-15 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-15 16:01:08"
+    },
+    {
+      "check_time": "2026-10-15 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-15 16:01:08"
+    },
+    {
+      "check_time": "2026-10-15 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-15 16:01:08"
+    },
+    {
+      "check_time": "2026-10-16 16:01:07",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-16 16:01:07"
+    },
+    {
+      "check_time": "2026-10-16 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-16 16:01:07"
+    },
+    {
+      "check_time": "2026-10-16 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-16 16:01:07"
+    },
+    {
+      "check_time": "2026-10-16 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-16 16:01:07"
+    },
+    {
+      "check_time": "2026-10-16 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-16 16:01:07"
+    },
+    {
+      "check_time": "2026-10-19 16:01:03",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-19 16:01:03"
+    },
+    {
+      "check_time": "2026-10-19 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-19 16:01:03"
+    },
+    {
+      "check_time": "2026-10-19 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-19 16:01:03"
+    },
+    {
+      "check_time": "2026-10-19 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-19 16:01:03"
+    },
+    {
+      "check_time": "2026-10-19 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-19 16:01:03"
+    },
+    {
+      "check_time": "2026-10-20 16:01:00",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-20 16:01:00"
+    },
+    {
+      "check_time": "2026-10-20 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-20 16:01:00"
+    },
+    {
+      "check_time": "2026-10-20 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-20 16:01:00"
+    },
+    {
+      "check_time": "2026-10-20 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-20 16:01:00"
+    },
+    {
+      "check_time": "2026-10-20 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-20 16:01:00"
+    },
+    {
+      "check_time": "2026-10-21 16:01:04",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-21 16:01:04"
+    },
+    {
+      "check_time": "2026-10-21 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-21 16:01:04"
+    },
+    {
+      "check_time": "2026-10-21 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-21 16:01:04"
+    },
+    {
+      "check_time": "2026-10-21 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-21 16:01:04"
+    },
+    {
+      "check_time": "2026-10-21 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-21 16:01:04"
+    },
+    {
+      "check_time": "2026-10-22 16:01:04",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-22 16:01:04"
+    },
+    {
+      "check_time": "2026-10-22 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-22 16:01:04"
+    },
+    {
+      "check_time": "2026-10-22 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-22 16:01:04"
+    },
+    {
+      "check_time": "2026-10-22 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-22 16:01:04"
+    },
+    {
+      "check_time": "2026-10-22 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-22 16:01:04"
+    },
+    {
+      "check_time": "2026-10-23 16:01:02",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-23 16:01:02"
+    },
+    {
+      "check_time": "2026-10-23 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-23 16:01:02"
+    },
+    {
+      "check_time": "2026-10-23 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-23 16:01:02"
+    },
+    {
+      "check_time": "2026-10-23 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-23 16:01:02"
+    },
+    {
+      "check_time": "2026-10-23 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-23 16:01:02"
+    },
+    {
+      "check_time": "2026-10-26 16:01:03",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-26 16:01:03"
+    },
+    {
+      "check_time": "2026-10-26 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-26 16:01:03"
+    },
+    {
+      "check_time": "2026-10-26 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-26 16:01:03"
+    },
+    {
+      "check_time": "2026-10-26 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-26 16:01:03"
+    },
+    {
+      "check_time": "2026-10-26 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-26 16:01:03"
+    },
+    {
+      "check_time": "2026-10-27 16:01:01",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-27 16:01:01"
+    },
+    {
+      "check_time": "2026-10-27 16:01:01",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-27 16:01:01"
+    },
+    {
+      "check_time": "2026-10-27 16:01:01",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-27 16:01:01"
+    },
+    {
+      "check_time": "2026-10-27 16:01:01",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-27 16:01:01"
+    },
+    {
+      "check_time": "2026-10-27 16:01:01",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-27 16:01:01"
+    },
+    {
+      "check_time": "2026-10-28 16:01:05",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-28 16:01:05"
+    },
+    {
+      "check_time": "2026-10-28 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-28 16:01:05"
+    },
+    {
+      "check_time": "2026-10-28 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-28 16:01:05"
+    },
+    {
+      "check_time": "2026-10-28 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-28 16:01:05"
+    },
+    {
+      "check_time": "2026-10-28 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-28 16:01:05"
+    },
+    {
+      "check_time": "2026-10-29 16:01:07",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-29 16:01:07"
+    },
+    {
+      "check_time": "2026-10-29 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-29 16:01:07"
+    },
+    {
+      "check_time": "2026-10-29 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-29 16:01:07"
+    },
+    {
+      "check_time": "2026-10-29 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-29 16:01:07"
+    },
+    {
+      "check_time": "2026-10-29 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-29 16:01:07"
+    },
+    {
+      "check_time": "2026-10-30 16:01:00",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-10-30 16:01:00"
+    },
+    {
+      "check_time": "2026-10-30 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-10-30 16:01:00"
+    },
+    {
+      "check_time": "2026-10-30 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-10-30 16:01:00"
+    },
+    {
+      "check_time": "2026-10-30 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-10-30 16:01:00"
+    },
+    {
+      "check_time": "2026-10-30 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-10-30 16:01:00"
+    },
+    {
+      "check_time": "2026-11-02 16:01:06",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-02 16:01:06"
+    },
+    {
+      "check_time": "2026-11-02 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-02 16:01:06"
+    },
+    {
+      "check_time": "2026-11-02 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-02 16:01:06"
+    },
+    {
+      "check_time": "2026-11-02 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-02 16:01:06"
+    },
+    {
+      "check_time": "2026-11-02 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-02 16:01:06"
+    },
+    {
+      "check_time": "2026-11-03 16:01:06",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-03 16:01:06"
+    },
+    {
+      "check_time": "2026-11-03 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-03 16:01:06"
+    },
+    {
+      "check_time": "2026-11-03 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-03 16:01:06"
+    },
+    {
+      "check_time": "2026-11-03 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-03 16:01:06"
+    },
+    {
+      "check_time": "2026-11-03 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-03 16:01:06"
+    },
+    {
+      "check_time": "2026-11-04 16:01:04",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-04 16:01:04"
+    },
+    {
+      "check_time": "2026-11-04 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-04 16:01:04"
+    },
+    {
+      "check_time": "2026-11-04 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-04 16:01:04"
+    },
+    {
+      "check_time": "2026-11-04 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-04 16:01:04"
+    },
+    {
+      "check_time": "2026-11-04 16:01:04",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-04 16:01:04"
+    },
+    {
+      "check_time": "2026-11-05 16:01:03",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-05 16:01:03"
+    },
+    {
+      "check_time": "2026-11-05 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-05 16:01:03"
+    },
+    {
+      "check_time": "2026-11-05 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-05 16:01:03"
+    },
+    {
+      "check_time": "2026-11-05 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-05 16:01:03"
+    },
+    {
+      "check_time": "2026-11-05 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-05 16:01:03"
+    },
+    {
+      "check_time": "2026-11-06 16:01:02",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-06 16:01:02"
+    },
+    {
+      "check_time": "2026-11-06 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-06 16:01:02"
+    },
+    {
+      "check_time": "2026-11-06 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-06 16:01:02"
+    },
+    {
+      "check_time": "2026-11-06 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-06 16:01:02"
+    },
+    {
+      "check_time": "2026-11-06 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-06 16:01:02"
+    },
+    {
+      "check_time": "2026-11-09 16:01:12",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-09 16:01:12"
+    },
+    {
+      "check_time": "2026-11-09 16:01:12",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-09 16:01:12"
+    },
+    {
+      "check_time": "2026-11-09 16:01:12",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-09 16:01:12"
+    },
+    {
+      "check_time": "2026-11-09 16:01:12",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-09 16:01:12"
+    },
+    {
+      "check_time": "2026-11-09 16:01:12",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-09 16:01:12"
+    },
+    {
+      "check_time": "2026-11-10 16:01:12",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-10 16:01:12"
+    },
+    {
+      "check_time": "2026-11-10 16:01:12",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-10 16:01:12"
+    },
+    {
+      "check_time": "2026-11-10 16:01:12",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-10 16:01:12"
+    },
+    {
+      "check_time": "2026-11-10 16:01:12",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-10 16:01:12"
+    },
+    {
+      "check_time": "2026-11-10 16:01:12",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-10 16:01:12"
+    },
+    {
+      "check_time": "2026-11-11 16:01:03",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-11 16:01:03"
+    },
+    {
+      "check_time": "2026-11-11 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-11 16:01:03"
+    },
+    {
+      "check_time": "2026-11-11 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-11 16:01:03"
+    },
+    {
+      "check_time": "2026-11-11 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-11 16:01:03"
+    },
+    {
+      "check_time": "2026-11-11 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-11 16:01:03"
+    },
+    {
+      "check_time": "2026-11-12 16:00:59",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-12 16:00:59"
+    },
+    {
+      "check_time": "2026-11-12 16:00:59",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-12 16:00:59"
+    },
+    {
+      "check_time": "2026-11-12 16:00:59",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-12 16:00:59"
+    },
+    {
+      "check_time": "2026-11-12 16:00:59",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-12 16:00:59"
+    },
+    {
+      "check_time": "2026-11-12 16:00:59",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-12 16:00:59"
+    },
+    {
+      "check_time": "2026-11-13 16:01:09",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-13 16:01:09"
+    },
+    {
+      "check_time": "2026-11-13 16:01:09",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-13 16:01:09"
+    },
+    {
+      "check_time": "2026-11-13 16:01:09",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-13 16:01:09"
+    },
+    {
+      "check_time": "2026-11-13 16:01:09",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-13 16:01:09"
+    },
+    {
+      "check_time": "2026-11-13 16:01:09",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-13 16:01:09"
+    },
+    {
+      "check_time": "2026-11-16 16:01:02",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-16 16:01:02"
+    },
+    {
+      "check_time": "2026-11-16 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-16 16:01:02"
+    },
+    {
+      "check_time": "2026-11-16 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-16 16:01:02"
+    },
+    {
+      "check_time": "2026-11-16 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-16 16:01:02"
+    },
+    {
+      "check_time": "2026-11-16 16:01:02",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-16 16:01:02"
+    },
+    {
+      "check_time": "2026-11-17 16:01:07",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-17 16:01:07"
+    },
+    {
+      "check_time": "2026-11-17 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-17 16:01:07"
+    },
+    {
+      "check_time": "2026-11-17 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-17 16:01:07"
+    },
+    {
+      "check_time": "2026-11-17 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-17 16:01:07"
+    },
+    {
+      "check_time": "2026-11-17 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-17 16:01:07"
+    },
+    {
+      "check_time": "2026-11-18 16:01:06",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-18 16:01:06"
+    },
+    {
+      "check_time": "2026-11-18 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-18 16:01:06"
+    },
+    {
+      "check_time": "2026-11-18 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-18 16:01:06"
+    },
+    {
+      "check_time": "2026-11-18 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-18 16:01:06"
+    },
+    {
+      "check_time": "2026-11-18 16:01:06",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-18 16:01:06"
+    },
+    {
+      "check_time": "2026-11-19 16:01:05",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-19 16:01:05"
+    },
+    {
+      "check_time": "2026-11-19 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-19 16:01:05"
+    },
+    {
+      "check_time": "2026-11-19 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-19 16:01:05"
+    },
+    {
+      "check_time": "2026-11-19 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-19 16:01:05"
+    },
+    {
+      "check_time": "2026-11-19 16:01:05",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-19 16:01:05"
+    },
+    {
+      "check_time": "2026-11-20 16:01:03",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-20 16:01:03"
+    },
+    {
+      "check_time": "2026-11-20 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-20 16:01:03"
+    },
+    {
+      "check_time": "2026-11-20 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-20 16:01:03"
+    },
+    {
+      "check_time": "2026-11-20 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-20 16:01:03"
+    },
+    {
+      "check_time": "2026-11-20 16:01:03",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-20 16:01:03"
+    },
+    {
+      "check_time": "2026-11-23 16:01:09",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-23 16:01:09"
+    },
+    {
+      "check_time": "2026-11-23 16:01:09",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-23 16:01:09"
+    },
+    {
+      "check_time": "2026-11-23 16:01:09",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-23 16:01:09"
+    },
+    {
+      "check_time": "2026-11-23 16:01:09",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-23 16:01:09"
+    },
+    {
+      "check_time": "2026-11-23 16:01:09",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-23 16:01:09"
+    },
+    {
+      "check_time": "2026-11-24 16:01:00",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-24 16:01:00"
+    },
+    {
+      "check_time": "2026-11-24 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-24 16:01:00"
+    },
+    {
+      "check_time": "2026-11-24 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-24 16:01:00"
+    },
+    {
+      "check_time": "2026-11-24 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-24 16:01:00"
+    },
+    {
+      "check_time": "2026-11-24 16:01:00",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-24 16:01:00"
+    },
+    {
+      "check_time": "2026-11-25 16:01:08",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-25 16:01:08"
+    },
+    {
+      "check_time": "2026-11-25 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-25 16:01:08"
+    },
+    {
+      "check_time": "2026-11-25 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-25 16:01:08"
+    },
+    {
+      "check_time": "2026-11-25 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-25 16:01:08"
+    },
+    {
+      "check_time": "2026-11-25 16:01:08",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-25 16:01:08"
+    },
+    {
+      "check_time": "2026-11-26 16:01:07",
+      "check_type": "identity3",
+      "result": 1,
+      "detail": "2026-03-09: 恒等式3偏差 0.000129 > 0.0001",
+      "created_at": "2026-11-26 16:01:07"
+    },
+    {
+      "check_time": "2026-11-26 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式1偏差 445523.5304元 > 0.01元",
+      "created_at": "2026-11-26 16:01:07"
+    },
+    {
+      "check_time": "2026-11-26 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-04: 恒等式2偏差 445523.5304元",
+      "created_at": "2026-11-26 16:01:07"
+    },
+    {
+      "check_time": "2026-11-26 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式1偏差 114931.9166元 > 0.01元",
+      "created_at": "2026-11-26 16:01:07"
+    },
+    {
+      "check_time": "2026-11-26 16:01:07",
+      "check_type": "daily_asset",
+      "result": 1,
+      "detail": "2026-08-10: 恒等式2偏差 114931.9166元",
+      "created_at": "2026-11-26 16:01:07"
     }
   ]
 }

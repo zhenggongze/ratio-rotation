@@ -192,6 +192,8 @@ function buildFrontendDims(data, cfg) {
     } : null,
     monthly_chart: monthlyData,
     return_comparison: returnComparison,
+    // 日频比值序列（数组对 [date, ratio]，紧凑格式减小体积；科创记录优先 kcb_ratio）
+    ratio_daily: records.map(r => [r.date, +(r.kcb_ratio || r.ratio).toFixed(4)]),
     yearly_returns: yearlyReturns,
     recent_trades: recentTrades.reverse(),
     recent_daily: recentDaily.reverse()
