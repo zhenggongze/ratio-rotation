@@ -880,6 +880,9 @@
         </div>
       </div>
 
+      <!-- 持有红利段明细（对应走势图绿色高亮区间） -->
+      <div id="hliSegmentsWrap"></div>
+
       <!-- 走势图 -->
       <div class="section">
         <div class="section-title" id="chartTitle">创业板/红利走势与仓位对应图（月度）</div>
@@ -1944,7 +1947,7 @@
     }
 
     // 渲染比值走势与买卖线（日频，独立于价格/仓位图的比值坐标系）
-    function renderRatioChart(ratioDaily, buyTop, sellBottom) {
+    function renderRatioChart(ratioDaily, buyTop, sellBottom, hliSegments) {
       const ctx = document.getElementById('ratioChart').getContext('2d');
       const idxName = currentTab === 'kcb' ? '科创50' : '创业板';
       const titleEl = document.getElementById('ratioChartTitle');
@@ -1958,8 +1961,39 @@
       const yMin = Math.max(0, Math.min(buyTop, Math.min(...ratios)) - 0.04);
       const yMax = Math.max(sellBottom, Math.max(...ratios)) + 0.04;
 
+      // 持有红利段高亮区间（仅创业板页签有数据）
+      const segNum = n => '①②③④⑤⑥⑦⑧⑨⑩'[n - 1] || n;
+      const hliRanges = (hliSegments || []).map(s => {
+        const i0 = labels.indexOf(s.start);
+        const i1 = labels.indexOf(s.end);
+        if (i0 < 0 || i1 < 0) return null;
+        return { i0, i1, text: '持有红利' + segNum(s.seg_no) + (s.ongoing ? '（持有中）' : '') };
+      }).filter(Boolean);
+      const hliBandPlugin = {
+        id: 'hliBand',
+        beforeDatasetsDraw(chart) {
+          if (hliRanges.length === 0) return;
+          const area = chart.chartArea;
+          const x = chart.scales.x;
+          const ctx2 = chart.ctx;
+          ctx2.save();
+          for (const r of hliRanges) {
+            const x0 = x.getPixelForValue(r.i0);
+            const x1 = x.getPixelForValue(r.i1);
+            ctx2.fillStyle = 'rgba(22, 160, 133, 0.10)';
+            ctx2.fillRect(x0, area.top, x1 - x0, area.bottom - area.top);
+            ctx2.fillStyle = '#16a085';
+            ctx2.font = '11px sans-serif';
+            ctx2.textAlign = 'center';
+            ctx2.fillText(r.text, (x0 + x1) / 2, area.top + 14);
+          }
+          ctx2.restore();
+        }
+      };
+
       ratioChartInstance = new Chart(ctx, {
         type: 'line',
+        plugins: [hliBandPlugin],
         data: {
           labels: labels,
           datasets: [
@@ -2310,6 +2344,46 @@
       tbl.innerHTML = html;
     }
 
+    // 渲染持有红利段明细（字段格式与「最近60个交易日」一致）
+    function renderHliSegments(segments) {
+      const wrap = document.getElementById('hliSegmentsWrap');
+      if (!segments || segments.length === 0) {
+        wrap.innerHTML = '';
+        return;
+      }
+      const segNum = n => '①②③④⑤⑥⑦⑧⑨⑩'[n - 1] || n;
+      const actionMap = { BUY: '买入', SELL: '卖出', HOLD: '持有', FULL_HOLD: '满仓', EMPTY: '空仓' };
+      let html = '';
+      for (const s of segments) {
+        const range = s.start + ' ~ ' + (s.ongoing ? '至今（持有中）' : s.end);
+        html += `
+      <div class="section">
+        <div class="section-title">持有红利${segNum(s.seg_no)}明细（${range} · ${s.trading_days}个交易日 · 区间收益${fmtPct(s.seg_ret)}）</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>日期</th><th>比值</th><th>创业板</th><th>红利</th><th>仓位</th>
+              <th>操作</th><th>档数</th><th>当日收益</th>
+            </tr></thead><tbody>`;
+        for (const r of s.rows) {
+          const actionText = actionMap[r.action] || r.action;
+          const actionCls = r.action === 'BUY' ? 'action-buy' : (r.action === 'SELL' ? 'action-sell' : 'action-hold');
+          html += `<tr>
+              <td>${r.date}</td>
+              <td>${r.ratio.toFixed(4)}</td>
+              <td>${fmt(r.cyb_close)}</td>
+              <td>${fmt(r.hli_close)}</td>
+              <td>${r.cyb_weight}%</td>
+              <td class="${actionCls}">${actionText}</td>
+              <td>${r.action_tiers > 0 ? r.action_tiers : '-'}</td>
+              <td class="${r.daily_ret >= 0 ? 'pos' : 'neg'}">${fmtPct(r.daily_ret)}</td>
+            </tr>`;
+        }
+        html += '</tbody></table></div></div>';
+      }
+      wrap.innerHTML = html;
+    }
+
     // 渲染所有数据
     function renderAll(data) {
       // 动态更新头部标题、描述和档位表标题（切换页签时跟随当前策略参数）
@@ -2324,7 +2398,7 @@
       renderMetrics(data.since_use_metrics);
       renderStatus(data.current_status, data.zone_stats, data.strategy_config);
       renderChart(data.monthly_chart);
-      renderRatioChart(data.ratio_daily, buyTop, sellBottom);
+      renderRatioChart(data.ratio_daily, buyTop, sellBottom, data.hli_holding_segments);
       if (data.return_comparison && data.return_comparison.length > 0) {
         renderReturnChart(data.return_comparison);
       }
@@ -2334,6 +2408,7 @@
       renderTiers(data.strategy_config);
       renderTrades(data.recent_trades);
       renderDaily(data.recent_daily);
+      renderHliSegments(data.hli_holding_segments);
     }
 
     // 渲染红利做T页签（515180 日内做T）

@@ -201,6 +201,51 @@ function buildFrontendDims(data, cfg) {
 }
 
 // ============================================================
+// 持有中证红利段明细（hli_weight>0 的连续区间）
+// 段1(2014-07~2019-01)不导出：当时515450未上市、页面不标识，仅导出2020年起的段
+// ============================================================
+function buildHliHoldingSegments(records) {
+  if (!records || records.length === 0) return [];
+  const segs = [];
+  let cur = null;
+  for (const r of records) {
+    if (r.hli_weight > 0) {
+      if (!cur) cur = [];
+      cur.push(r);
+    } else if (cur) {
+      segs.push(cur);
+      cur = null;
+    }
+  }
+  if (cur) segs.push(cur);
+  const lastDate = records[records.length - 1].date;
+  return segs
+    .map((rows, i) => ({ seg_no: i + 1, rows }))
+    .filter(s => s.rows[0].date >= '2020-01-01')
+    .map(s => {
+      const segRet = s.rows.reduce((acc, r) => acc * (1 + r.daily_ret), 1) - 1;
+      return {
+        seg_no: s.seg_no,
+        start: s.rows[0].date,
+        end: s.rows[s.rows.length - 1].date,
+        ongoing: s.rows[s.rows.length - 1].date === lastDate,
+        trading_days: s.rows.length,
+        seg_ret: +(segRet * 100).toFixed(2),
+        rows: s.rows.map(r => ({
+          date: r.date,
+          ratio: +r.ratio.toFixed(4),
+          cyb_close: +r.cyb_close.toFixed(2),
+          hli_close: +r.hli_close.toFixed(2),
+          cyb_weight: +(r.cyb_weight * 100).toFixed(0),
+          action: r.action,
+          action_tiers: r.action_tiers,
+          daily_ret: +(r.daily_ret * 100).toFixed(2)
+        })).reverse()
+      };
+    });
+}
+
+// ============================================================
 // 主导出函数
 // ============================================================
 function exportFrontendData() {
@@ -211,6 +256,8 @@ function exportFrontendData() {
     return { success: false, error: '无数据' };
   }
   const cybDims = buildFrontendDims(cybData, config);
+  // 持有红利段明细（仅创业板策略，走势图高亮区间+明细表用）
+  cybDims.hli_holding_segments = buildHliHoldingSegments(cybData.daily_records);
 
   // 科创50数据
   const kcbData = loadData(config.kcb.dataFile, getKcbStrategyConfig());
