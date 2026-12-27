@@ -1,22 +1,22 @@
 {
-  "date": "2026-11-26",
-  "generated_at": "2026-11-26T01:25:40.273Z",
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T01:25:44.964Z",
   "phase": "集合竞价中(动态价)",
   "signal": {
-    "open": 2.228,
-    "prev_close": 2.199,
-    "gap_pct": 1.32,
-    "buy_p": 2.214,
-    "sell_p": 2.243,
-    "shares": 224400,
-    "buy_amt": 496822,
-    "sell_amt": 503329,
-    "skip": true,
-    "skip_reason": "高开1.32%超1%，按纪律今日不做T",
+    "open": 2.247,
+    "prev_close": 2.255,
+    "gap_pct": -0.35,
+    "buy_p": 2.233,
+    "sell_p": 2.262,
+    "shares": 222500,
+    "buy_amt": 496843,
+    "sell_amt": 503295,
+    "skip": false,
+    "skip_reason": "",
     "settle_time": "13:50",
-    "current_price": 2.228,
-    "high": 2.228,
-    "low": 2.228,
-    "quote_time": "20261126092512"
+    "current_price": 2.247,
+    "high": 2.247,
+    "low": 2.247,
+    "quote_time": "20261225092533"
   }
 }

@@ -792,6 +792,56 @@
       .t0-params-table td:nth-child(2) { white-space: nowrap; }
       .ratio-ruler-note { font-size: 12px; }
     }
+
+    /* ===== 已作废策略：页头折叠面板 ===== */
+    .deprecated-box {
+      background: #f8f9fb;
+      border: 1px dashed #c8d0da;
+      border-radius: 8px;
+      margin: -8px 0 16px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    .deprecated-box > summary {
+      cursor: pointer;
+      padding: 9px 14px;
+      color: #8a93a0;
+      font-size: 12px;
+      list-style: none;
+      user-select: none;
+    }
+    .deprecated-box > summary::-webkit-details-marker { display: none; }
+    .deprecated-box > summary::before { content: '▸ '; }
+    .deprecated-box[open] > summary::before { content: '▾ '; }
+    .deprecated-body { padding: 0 14px 12px; line-height: 1.8; }
+    .deprecated-note { font-size: 12px; color: #8a93a0; margin-bottom: 8px; }
+    .deprecated-link {
+      display: inline-block; margin: 2px 8px 2px 0; padding: 5px 12px;
+      border: 1px solid #c8d0da; background: #fff; color: #7f8c8d;
+      border-radius: 16px; font-size: 12px; cursor: pointer;
+    }
+    .deprecated-link:hover { color: var(--text); border-color: #9aa7b5; }
+    .deprecated-banner {
+      background: #fff8e6; border: 1px solid #f0d9a2; color: #8a6d1f;
+      border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; line-height: 1.6;
+    }
+    .deprecated-banner a { color: #1e3c72; font-weight: 600; text-decoration: none; }
+
+    /* ===== MACD半红轮动页 ===== */
+    .macd-big { text-align: center; margin: 6px 0 12px; }
+    .macd-big .holding-name { font-size: 28px; font-weight: 700; color: #1e3c72; letter-spacing: 1px; }
+    .macd-big .holding-sub { font-size: 13px; color: var(--text-light); margin-top: 6px; }
+    .macd-badge { display: inline-block; padding: 3px 12px; border-radius: 14px; font-size: 12px; font-weight: 600; margin-left: 6px; vertical-align: 2px; }
+    .macd-badge.gold { background: rgba(231,76,60,0.12); color: var(--pos); }
+    .macd-badge.dead { background: rgba(22,160,133,0.12); color: #16a085; }
+    .macd-range-btns { margin: 6px 0 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .chart-container-tall { height: 360px; }
+    @media (min-width: 768px) { .chart-container-tall { height: 460px; } }
+    .chart-container-macd { height: 150px; }
+    @media (min-width: 768px) { .chart-container-macd { height: 190px; } }
+    .macd-rules ol { padding-left: 20px; margin: 0; }
+    .macd-rules li { font-size: 13px; line-height: 1.9; color: var(--text); margin-bottom: 4px; }
+    .macd-rules-note { margin-top: 8px; padding: 10px 12px; background: #f8f9fb; border-left: 3px solid var(--blue); border-radius: 4px; font-size: 12px; color: var(--text-light); line-height: 1.7; }
   </style>
 </head>
 <body>
@@ -803,12 +853,21 @@
       <div class="designed-by">designed by 郑公泽</div>
     </div>
 
-    <!-- 页签切换（科创50/红利、科创50做T 已暂停使用，暂隐藏） -->
+    <!-- 页签切换（红利做T、创业板做T 已作废；科创50/红利、科创50做T 已暂停，均不再作为页签展示） -->
     <div class="tabs">
-      <button class="tab active" data-tab="t0" onclick="switchTab('t0')">红利做T</button>
-      <button class="tab" data-tab="cybt0" onclick="switchTab('cybt0')">创业板做T</button>
       <button class="tab" data-tab="cyb" onclick="switchTab('cyb')">创业板/红利</button>
+      <button class="tab active" data-tab="macd" onclick="switchTab('macd')">MACD半红轮动</button>
     </div>
+
+    <!-- 已作废策略：页头折叠面板（默认收起，仅历史存档查看） -->
+    <details class="deprecated-box" id="deprecatedBox">
+      <summary>已作废策略（历史存档，仅查看）</summary>
+      <div class="deprecated-body">
+        <div class="deprecated-note">以下 2 个策略页签已作废、停止更新，不再作为可用页签展示，仅保留历史记录供查看：</div>
+        <button type="button" class="deprecated-link" onclick="switchTab('t0')">红利做T（已作废）</button>
+        <button type="button" class="deprecated-link" onclick="switchTab('cybt0')">创业板做T（已作废）</button>
+      </div>
+    </details>
 
     <!-- 加载状态 -->
     <div id="loading" class="loading">正在加载策略数据...</div>
@@ -925,8 +984,125 @@
     </div>
     <!-- /rotationContent -->
 
+    <!-- MACD半红轮动内容（512480 / 515450，日线 MACD 12,26,9） -->
+    <div id="macdContent" style="display:none;">
+
+      <!-- 全周期业绩 -->
+      <div class="metrics-grid" id="macdMetricsGrid"></div>
+
+      <!-- 当前信号与持仓 -->
+      <div class="section">
+        <div class="section-title">
+          <span class="section-title-text">当前信号与持仓</span>
+          <span class="section-subtitle" id="macdStatusDate"></span>
+        </div>
+        <div id="macdStatusContent"></div>
+      </div>
+
+      <!-- 历年收益 -->
+      <div class="section">
+        <div class="section-title">
+          <span class="section-title-text">历年收益表</span>
+          <span class="section-subtitle">回测参考 2020-2026</span>
+        </div>
+        <div class="yearly-desktop table-wrap">
+          <table id="macdYearlyTable"></table>
+        </div>
+        <div class="yearly-mobile" id="macdYearlyMobile"></div>
+      </div>
+
+      <!-- 策略规则（五步） -->
+      <div class="section">
+        <div class="section-title">策略规则（五步 · 参数固定不优化）</div>
+        <div class="macd-rules" id="macdRulesContent">
+          <ol>
+            <li><b>资金</b>：账户资金只用于两只 ETF —— <b>512480 半导体ETF</b>、<b>515450 红利低波50ETF</b>，每次满仓进、满仓出，不留现金，不加杠杆，不买其他标的。</li>
+            <li><b>指标</b>：用 512480 的<b>前复权日收盘价</b>计算 MACD(12,26,9)：DIF = EMA12 − EMA26，DEA = DIF 的 9 日 EMA，柱 = 2×(DIF−DEA)。<b>金叉</b> = 前一日 DIF≤DEA 且当日 DIF&gt;DEA；<b>死叉</b> = 前一日 DIF≥DEA 且当日 DIF&lt;DEA。参数固定，不优化、不改。</li>
+            <li><b>买入信号</b>：某日收盘后确认 512480 出现金叉 → 次日 9:15 前挂涨停价买单，按开盘价成交，把全部资金买入 512480。买不进（一字涨停）就空等，次日重新看。</li>
+            <li><b>卖出 / 换仓信号</b>：某日收盘后确认 512480 出现死叉 → 次日 9:15 前对 512480 挂跌停价卖单，按开盘价卖出，同一开盘时点用卖出资金全部买入 515450。买不进 515450 就拿着现金等一天。</li>
+            <li><b>持有 515450 期间</b>：不看 MACD，不设止损，不设止盈，一直持有到 512480 出下一个金叉，再一次性卖光 515450 换回 512480。期间 515450 的分红到账即再买 515450（回测按除息日再投处理）。</li>
+          </ol>
+          <div class="macd-rules-note">回测口径：2020-02-26（515450 数据起点）起，起始日按当日 MACD 状态建仓（DIF&gt;DEA → 满仓 512480）；T 日收盘确认信号、T+1 日开盘成交；每笔成交按 0.05% 单边扣费（满仓换仓约 0.10%）；一字板（当日最高=最低）视为买不进/卖不出，顺延次日重试。价格口径：512480 无分红、仅两次 1:2 份额拆分（2021-03-29、2026-07-03），MACD 与收益用<b>后复权价</b>计算（与前复权只差统一比例常数，金叉/死叉日期完全一致；界面展示为前复权）；2021-03-26 512480 因份额拆分停牌（当日 515450 正常交易、组合照常计收益），复牌日 03-29 恢复，交易日历按两标的并集计 <b>1660 个交易日</b>；515450 用<b>不复权价</b>交易，并把每次每股分红在除息日收盘再投（全收益），共 10 次分红：0.06 / 0.05 / 0.14 / 0.05 / 0.055 / 0.045 / 0.03 / 0.01 / 0.015 / 0.025 元（与 baostock 官方每股派息记录逐一核对一致；不复权行情经腾讯/新浪两源逐日交叉核对一致）。</div>
+        </div>
+      </div>
+
+      <!-- 最近调仓 -->
+      <div class="section">
+        <div class="section-title">
+          <span class="section-title-text">最近调仓记录</span>
+          <span class="section-subtitle" id="macdTradesSub"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="macdTradesTable"></table>
+        </div>
+      </div>
+
+      <!-- 最近日别 -->
+      <div class="section">
+        <div class="section-title">最近 60 个交易日</div>
+        <div class="table-wrap">
+          <table id="macdDailyTable"></table>
+        </div>
+      </div>
+
+      <!-- 走势图（月度 + 时间窗口） -->
+      <div class="section">
+        <div class="section-title" id="macdChartTitle">512480 / 515450 走势与持仓对应图（月度）</div>
+        <div class="tw-bar">
+          <div class="tw-buttons" id="mtwButtons">
+            <button class="tw-btn active" data-range="all">全部</button>
+            <button class="tw-btn" data-range="6">近6月</button>
+            <button class="tw-btn" data-range="12">近1年</button>
+            <button class="tw-btn" data-range="36">近3年</button>
+            <button class="tw-btn" data-range="60">近5年</button>
+          </div>
+          <div class="tw-slider" id="mtwSlider">
+            <div class="tw-track" id="mtwTrack">
+              <div class="tw-window" id="mtwWindow">
+                <div class="tw-handle" id="mtwLeft"></div>
+                <div class="tw-handle" id="mtwRight"></div>
+              </div>
+            </div>
+            <div class="tw-labels"><span id="mtwStartLabel">—</span><span id="mtwEndLabel">—</span></div>
+          </div>
+        </div>
+        <div class="tw-stats" id="mtwStats">加载中…</div>
+        <div class="chart-container">
+          <canvas id="macdChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 512480 日线走势（上）+ MACD 副图（下） -->
+      <div class="section">
+        <div class="section-title" id="macdIndicatorTitle">512480 日线走势 + MACD(12,26,9) 副图 · 金叉/死叉 · 持有区间</div>
+        <div class="macd-range-btns" id="mdRangeBtns">
+          <button class="tw-btn active" data-range="all">全部</button>
+          <button class="tw-btn" data-range="36">近3年</button>
+          <button class="tw-btn" data-range="12">近1年</button>
+          <button class="tw-btn" data-range="6">近6月</button>
+        </div>
+        <div class="chart-container chart-container-tall">
+          <canvas id="macdPriceChart"></canvas>
+        </div>
+        <div class="chart-container chart-container-macd">
+          <canvas id="macdMacdChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 收益率对比走势图 -->
+      <div class="section">
+        <div class="section-title" id="macdReturnTitle">收益率走势对比（策略 vs 512480 vs 515450，起点=1.0）</div>
+        <div class="chart-container">
+          <canvas id="macdReturnChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+    <!-- /macdContent -->
+
     <!-- 红利做T内容（515180 日内做T） -->
     <div id="t0Content" style="display:none;">
+      <div class="deprecated-banner">⚠ 本页签「红利做T」已作废，仅作历史存档，不再更新。<a href="javascript:void(0)" onclick="switchTab('macd')">← 返回 MACD半红轮动</a></div>
 
       <!-- 今日做T信号卡 -->
       <div class="section">
@@ -1073,6 +1249,7 @@
 
     <!-- 创业板做T内容（159915 日内做T，观察期） -->
     <div id="cybt0Content" style="display:none;">
+      <div class="deprecated-banner">⚠ 本页签「创业板做T」已作废，仅作历史存档，不再更新。<a href="javascript:void(0)" onclick="switchTab('macd')">← 返回 MACD半红轮动</a></div>
 
       <!-- 今日做T信号卡 -->
       <div class="section">
@@ -1335,10 +1512,17 @@
     let kcbT0Backtest = null;     // 科创50做T回测（t0_backtest_kcb.json 按需加载）
     let kcbT0BacktestPromise = null;
     let kcbT0HistoryExpanded = false;
-    let currentTab = 't0';
+    let currentTab = 'macd';
     let chartInstance = null;
     let returnChartInstance = null;
     let ratioChartInstance = null;
+    // MACD半红轮动
+    let macdData = null;                 // frontend_data.json 的 macd 字段
+    let macdChartInstance = null;
+    let macdPriceChartInstance = null;
+    let macdMacdChartInstance = null;
+    let macdReturnChartInstance = null;
+    let macdIndicatorRange = 'all';      // MACD 指标图区间：all / 36 / 12 / 6（月）
 
     // ===== 实际卖出价录入（用户可改，FC+OSS 云端落库，刷新/换设备不丢） =====
     let T0_FC_API = null;        // FC 云端 API 地址（public/api_config.json 提供，与持仓系统同机制）
@@ -1530,10 +1714,10 @@
     async function loadData() {
       let resp;
       try {
-        resp = await fetch('frontend_data.json');
+        resp = await fetch('frontend_data.json', { cache: 'no-store' });
         if (!resp.ok) throw new Error('not found');
       } catch (e) {
-        resp = await fetch('data/frontend_data.json');
+        resp = await fetch('data/frontend_data.json', { cache: 'no-store' });
       }
       return await resp.json();
     }
@@ -2309,6 +2493,481 @@
       html += '</tbody>';
       tbl.innerHTML = html;
     }
+
+    // ================= MACD半红轮动（512480 / 515450）渲染 =================
+    let macdTwRows = [];
+    let macdTwRetRows = [];
+    let macdTwStart = 0;
+    let macdTwEnd = 0;
+
+    function renderMacdAll(d) {
+      if (!d) return;
+      renderMacdMetrics(d.total_metrics);
+      renderMacdStatus(d.current_status);
+      renderMacdYearly(d.yearly_returns || []);
+      renderMacdTrades(d.recent_trades || []);
+      renderMacdDaily(d.recent_daily || []);
+      renderMacdTrendChart(d.monthly_chart || []);
+      renderMacdReturnChart(d.return_comparison || []);
+      mtwOnDataLoaded(d.monthly_chart || [], d.return_comparison || []);
+      renderMacdIndicatorChart(d.daily_macd || []);
+    }
+
+    // 全周期业绩卡片（替代创红轮动的「自使用以来指标」）
+    function renderMacdMetrics(m) {
+      const grid = document.getElementById('macdMetricsGrid');
+      if (!grid || !m) return;
+      const items = [
+        { label: '累计收益', value: fmtPct(m.total_ret * 100), cls: m.total_ret >= 0 ? 'positive' : 'negative', sub: `${m.start_date} 起（按当日状态建仓）` },
+        { label: '年化收益', value: fmtPct(m.annual_ret * 100), cls: m.annual_ret >= 0 ? 'positive' : 'negative', sub: '按 252 交易日年化' },
+        { label: '最大回撤', value: fmtPct(m.max_drawdown * 100), cls: 'negative', sub: '回测区间最大' },
+        { label: '换仓次数', value: m.trade_count + '次', cls: '', sub: `买512480 ${m.buy_512480_count} / 买515450 ${m.buy_515450_count}` },
+        { label: '交易日', value: m.trading_days + '天', cls: '', sub: `截至 ${m.end_date}` }
+      ];
+      grid.innerHTML = items.map(it => `
+        <div class="metric-card">
+          <div class="label">${it.label}</div>
+          <div class="value ${it.cls}">${it.value}</div>
+          <div class="sub">${it.sub}</div>
+        </div>`).join('');
+    }
+
+    // 当前信号与持仓
+    function renderMacdStatus(s) {
+      const el = document.getElementById('macdStatusContent');
+      if (!el || !s) return;
+      document.getElementById('macdStatusDate').textContent = s.date;
+      const isGold = s.dif > s.dea;
+      const holdName = s.holding === '512480' ? '512480 半导体ETF' : (s.holding === '515450' ? '515450 红利低波50ETF' : '现金（等买入）');
+      const badge = isGold ? '<span class="macd-badge gold">金叉态 · DIF&gt;DEA</span>' : '<span class="macd-badge dead">死叉态 · DIF&lt;DEA</span>';
+      const nextAction = s.holding === '512480'
+        ? '当前满仓持有 <b>512480</b>：等待 512480 出现<b>死叉</b>（DIF 下穿 DEA）→ 次日开盘卖出 512480，同一开盘时点满仓买入 515450。'
+        : '当前满仓持有 <b>515450</b>：持有期间不看 MACD、不设止损止盈，等待 512480 出现<b>金叉</b>（DIF 上穿 DEA）→ 次日开盘卖出 515450，满仓换回 512480。';
+      const lastCross = s.last_cross ? (s.last_cross.date + ' ' + (s.last_cross.type === 'GOLD' ? '金叉' : '死叉')) : '—';
+      el.innerHTML = `
+        <div class="macd-big">
+          <div class="holding-name">${holdName}</div>
+          <div class="holding-sub">当前持仓 ${badge}</div>
+        </div>
+        <div class="status-detail-grid">
+          <div class="status-detail-item"><div class="label">512480 收盘（元）</div><div class="value">${s.close_512480.toFixed(3)}</div></div>
+          <div class="status-detail-item"><div class="label">515450 收盘（元）</div><div class="value">${s.close_515450.toFixed(3)}</div></div>
+          <div class="status-detail-item"><div class="label">DIF = EMA12 − EMA26</div><div class="value">${s.dif.toFixed(4)}</div></div>
+          <div class="status-detail-item"><div class="label">DEA = DIF 9日EMA</div><div class="value">${s.dea.toFixed(4)}</div></div>
+          <div class="status-detail-item"><div class="label">MACD 柱 = 2×(DIF−DEA)</div><div class="value">${s.hist.toFixed(4)}</div></div>
+          <div class="status-detail-item"><div class="label">最近交叉</div><div class="value">${lastCross}</div></div>
+          <div class="status-detail-item"><div class="label">距今</div><div class="value">${s.days_since_cross != null ? s.days_since_cross + ' 个交易日' : '—'}</div></div>
+          <div class="status-detail-item"><div class="label">规则</div><div class="value" style="font-size:12px;">金叉满仓512480 / 死叉满仓515450</div></div>
+        </div>
+        <div class="next-action" style="margin-top:12px;">
+          <div class="label">下一步等待的信号</div>
+          <div class="value" style="font-weight:400;line-height:1.7;">${nextAction}</div>
+        </div>`;
+    }
+
+    // 历年收益表
+    function renderMacdYearly(yearly) {
+      const tbl = document.getElementById('macdYearlyTable');
+      const mob = document.getElementById('macdYearlyMobile');
+      if (!tbl) return;
+      let html = `<thead><tr>
+        <th>年份</th><th>策略收益</th><th>最大回撤</th><th>换仓</th><th>512480</th><th>515450</th><th>持仓 / 动作</th>
+      </tr></thead><tbody>`;
+      for (let i = yearly.length - 1; i >= 0; i--) {
+        const y = yearly[i];
+        html += `<tr>
+          <td>${y.year}</td>
+          <td class="${y.annual_ret >= 0 ? 'pos' : 'neg'}">${fmtPct(y.annual_ret)}</td>
+          <td class="neg">${fmtPct(y.max_drawdown)}</td>
+          <td>${y.trade_count}</td>
+          <td class="${y.ret_512480 >= 0 ? 'pos' : 'neg'}">${fmtPct(y.ret_512480, 1)}</td>
+          <td class="${y.ret_515450 >= 0 ? 'pos' : 'neg'}">${fmtPct(y.ret_515450, 1)}</td>
+          <td style="text-align:left;font-size:12px;">${y.summary || ''}</td>
+        </tr>`;
+      }
+      html += '</tbody>';
+      tbl.innerHTML = html;
+      if (mob) {
+        // 移动端用卡片式（沿用既有 yearly-mobile 风格）
+        mob.innerHTML = [...yearly].reverse().map(y => `
+          <div class="year-card" style="border-left-color:${y.annual_ret >= 0 ? 'var(--pos)' : 'var(--neg)'}">
+            <div class="year-card-head">
+              <span class="year-card-year">${y.year}</span>
+              <span class="year-card-ret ${y.annual_ret >= 0 ? 'pos' : 'neg'}">${fmtPct(y.annual_ret)}</span>
+            </div>
+            <div class="year-card-meta">
+              <div class="year-card-meta-item"><div>512480</div><div class="v">${fmtPct(y.ret_512480, 1)}</div></div>
+              <div class="year-card-meta-item"><div>回撤</div><div class="v neg">${fmtPct(y.max_drawdown, 1)}</div></div>
+              <div class="year-card-meta-item"><div>换仓</div><div class="v">${y.trade_count}次</div></div>
+            </div>
+            <div class="year-card-summary">${y.summary || ''}</div>
+          </div>`).join('');
+      }
+    }
+
+    // 最近调仓记录
+    function renderMacdTrades(trades) {
+      const tbl = document.getElementById('macdTradesTable');
+      if (!tbl) return;
+      let html = `<thead><tr>
+        <th>信号日</th><th>执行日</th><th>方向</th><th>本笔收益</th><th>备注</th>
+      </tr></thead><tbody>`;
+      for (const t of (trades || [])) {
+        const isBuy = t.direction === 'BUY_512480';
+        const dirCls = t.direction === 'SKIPPED' ? 'action-hold' : (isBuy ? 'action-buy' : 'action-sell');
+        const dirText = t.direction === 'BUY_512480' ? '金叉 → 买 512480'
+          : (t.direction === 'BUY_515450' ? '死叉 → 卖512480 买515450' : '未成交（顺延）');
+        let retHtml = '-';
+        if (t.trade_ret != null) {
+          const cls = t.trade_ret >= 0 ? 'pos' : 'neg';
+          retHtml = `<span class="${cls}">${fmtPct(t.trade_ret)}</span>${t.is_open ? ' <span style="color:var(--text-lighter);font-size:11px;">（持有中）</span>' : ''}`;
+        }
+        html += `<tr>
+          <td>${t.signal_date}</td>
+          <td>${t.exec_date}</td>
+          <td class="${dirCls}">${dirText}</td>
+          <td>${retHtml}</td>
+          <td style="text-align:left;font-size:12px;">${t.note || '-'}</td>
+        </tr>`;
+      }
+      html += '</tbody>';
+      tbl.innerHTML = html;
+      const sub = document.getElementById('macdTradesSub');
+      if (sub) sub.textContent = '近期最多显示 30 条（最新在上）｜本笔收益 = 本次成交开盘价 → 下次换仓开盘价（最后一笔为到最新收盘），512480 按复权价、515450 含除息日分红再投，未扣 0.05% 交易费';
+    }
+
+    // 最近 60 个交易日
+    function renderMacdDaily(daily) {
+      const tbl = document.getElementById('macdDailyTable');
+      if (!tbl) return;
+      let html = `<thead><tr>
+        <th>日期</th><th>512480</th><th>515450</th><th>DIF</th><th>DEA</th><th>柱</th><th>信号</th><th>持仓</th><th>当日收益</th>
+      </tr></thead><tbody>`;
+      for (const r of (daily || [])) {
+        const holdText = r.holding === '512480' ? '512480' : (r.holding === '515450' ? '515450' : '现金');
+        const crossText = r.cross === 'GOLD' ? '<span class="action-buy">金叉</span>' : (r.cross === 'DEAD' ? '<span class="action-sell">死叉</span>' : '-');
+        html += `<tr>
+          <td>${r.date}</td>
+          <td>${r.close_512480.toFixed(3)}</td>
+          <td>${r.close_515450.toFixed(3)}</td>
+          <td>${r.dif.toFixed(4)}</td>
+          <td>${r.dea.toFixed(4)}</td>
+          <td class="${r.hist >= 0 ? 'pos' : 'neg'}">${r.hist.toFixed(4)}</td>
+          <td>${crossText}</td>
+          <td>${holdText}</td>
+          <td class="${r.daily_ret >= 0 ? 'pos' : 'neg'}">${fmtPct(r.daily_ret)}</td>
+        </tr>`;
+      }
+      html += '</tbody>';
+      tbl.innerHTML = html;
+    }
+
+    // 走势与持仓对应图（月度）
+    function renderMacdTrendChart(monthly) {
+      const canvas = document.getElementById('macdChart');
+      if (!canvas) return;
+      const rows = monthly || [];
+      macdTwRows = rows;
+      if (macdChartInstance) { macdChartInstance.destroy(); macdChartInstance = null; }
+      macdChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: rows.map(m => m.date),
+          datasets: [
+            { label: '512480 半导体ETF（前复权）', data: rows.map(m => m.close_512480), borderColor: '#e74c3c', backgroundColor: 'rgba(231,76,60,0.08)', borderWidth: 2, yAxisID: 'y', tension: 0.1, pointRadius: 0 },
+            { label: '515450 红利低波50ETF（后复权·分红再投）', data: rows.map(m => m.close_515450), borderColor: '#16a085', backgroundColor: 'rgba(22,160,133,0.08)', borderWidth: 2, yAxisID: 'y', tension: 0.1, pointRadius: 0 },
+            { label: '持仓（100=512480满仓 / 0=515450满仓）', data: rows.map(m => m.hold_512480), borderColor: '#1e3c72', backgroundColor: 'rgba(30,60,114,0.12)', borderWidth: 1.5, yAxisID: 'y2', stepped: true, fill: 'origin', tension: 0, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 12 }, boxWidth: 24 } },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  if (ctx.datasetIndex === 2) return '持仓: ' + (ctx.parsed.y === 100 ? '512480' : (ctx.parsed.y === 0 ? '515450' : '现金'));
+                  return ctx.dataset.label + ': ' + Number(ctx.parsed.y).toFixed(3);
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { maxTicksLimit: 14, maxRotation: 45, font: { size: 11 } } },
+            y: { position: 'left', title: { display: true, text: '收盘价（元，复权）', font: { size: 12 } }, ticks: { font: { size: 11 } } },
+            y2: { position: 'right', min: -20, max: 120, grid: { drawOnChartArea: false }, title: { display: true, text: '持仓状态（%）', font: { size: 12 } }, ticks: { callback: v => (v === 100 ? '512480' : (v === 0 ? '515450' : '')), font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // 收益率走势对比图
+    function renderMacdReturnChart(comparison) {
+      const canvas = document.getElementById('macdReturnChart');
+      if (!canvas) return;
+      const rows = comparison || [];
+      macdTwRetRows = rows;
+      if (macdReturnChartInstance) { macdReturnChartInstance.destroy(); macdReturnChartInstance = null; }
+      macdReturnChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: rows.map(m => m.date),
+          datasets: [
+            { label: '本策略', data: rows.map(m => m.strategy), borderColor: '#1e3c72', backgroundColor: 'rgba(30,60,114,0.08)', borderWidth: 2.5, tension: 0.1, pointRadius: 0 },
+            { label: '512480（前复权）', data: rows.map(m => m.e512480), borderColor: '#e74c3c', borderWidth: 1.5, borderDash: [5, 3], tension: 0.1, pointRadius: 0 },
+            { label: '515450（后复权·分红再投）', data: rows.map(m => m.e515450), borderColor: '#16a085', borderWidth: 1.5, borderDash: [5, 3], tension: 0.1, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 12 }, boxWidth: 24 } },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  const v = Number(ctx.parsed.y);
+                  return ctx.dataset.label + ': ' + ((v - 1) * 100).toFixed(1) + '%';
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { maxTicksLimit: 14, maxRotation: 45, font: { size: 11 } } },
+            y: { title: { display: true, text: '净值（起点 = 1.0）', font: { size: 12 } }, ticks: { font: { size: 11 }, callback: v => v.toFixed(2) } }
+          }
+        }
+      });
+    }
+
+    // 512480 日线走势（上）+ MACD 副图（下）：上下双子图、共享日期轴，股票软件经典形态
+    function renderMacdIndicatorChart(dailyMacd) {
+      const priceCanvas = document.getElementById('macdPriceChart');
+      const macdCanvas = document.getElementById('macdMacdChart');
+      if (!priceCanvas || !macdCanvas || !dailyMacd || !dailyMacd.length) return;
+      const k = macdIndicatorRange || 'all';
+      const start = k === 'all' ? 0 : Math.max(0, dailyMacd.length - parseInt(k, 10) * 21);
+      const rows = dailyMacd.slice(start);
+      const labels = rows.map(r => r[0]);
+      if (macdPriceChartInstance) { macdPriceChartInstance.destroy(); macdPriceChartInstance = null; }
+      if (macdMacdChartInstance) { macdMacdChartInstance.destroy(); macdMacdChartInstance = null; }
+
+      const small = window.innerWidth < 768;
+      const fixedY = { afterFit: scale => { scale.width = 58; } };
+      const axisFont = { size: 10 };
+
+      // 上：512480 价格走势 + 金叉（红三角上）/ 死叉（绿三角下）标记
+      macdPriceChartInstance = new Chart(priceCanvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: '512480 收盘（前复权）', data: rows.map(r => r[1]), borderColor: '#1e3c72', backgroundColor: 'rgba(30,60,114,0.06)', fill: true, borderWidth: 1.5, pointRadius: 0, tension: 0.1, order: 3 },
+            { label: '金叉', data: rows.map(r => r[5] === 1 ? r[1] : null), showLine: false, borderColor: '#c0392b', backgroundColor: '#c0392b', pointRadius: 5, pointHoverRadius: 7, pointStyle: 'triangle', order: 1 },
+            { label: '死叉', data: rows.map(r => r[5] === -1 ? r[1] : null), showLine: false, borderColor: '#16a085', backgroundColor: '#16a085', pointRadius: 5, pointHoverRadius: 7, pointStyle: 'triangle', pointRotation: 180, order: 1 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 14, boxHeight: 14, filter: item => item.text !== '511' } },
+            tooltip: {
+              callbacks: {
+                title: items => items.length ? items[0].label : '',
+                label: function (ctx) {
+                  const v = ctx.parsed.y;
+                  if (v === null || v === undefined) return null;
+                  if (ctx.datasetIndex === 0) return '512480 收盘: ' + Number(v).toFixed(3);
+                  if (ctx.datasetIndex === 1) return '金叉（DIF上穿DEA）';
+                  if (ctx.datasetIndex === 2) return '死叉（DIF下穿DEA）';
+                  return null;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { offset: true, ticks: { display: false }, grid: { display: false } },
+            y: Object.assign({ position: 'left', grace: '8%', ticks: { font: axisFont, maxTicksLimit: 5, callback: v => Number(v).toFixed(2) }, grid: { color: 'rgba(0,0,0,0.06)' } }, fixedY)
+          }
+        }
+      });
+
+      // 下：MACD 副图（红绿柱 + DIF / DEA 两条线），x 轴与上图对齐
+      macdMacdChartInstance = new Chart(macdCanvas.getContext('2d'), {
+        data: {
+          labels,
+          datasets: [
+            { type: 'bar', label: 'MACD柱', data: rows.map(r => r[4]), backgroundColor: rows.map(r => r[4] >= 0 ? 'rgba(231,76,60,0.55)' : 'rgba(22,160,133,0.55)'), borderWidth: 0, barPercentage: 0.7, categoryPercentage: 0.85, order: 4 },
+            { type: 'line', label: 'DIF', data: rows.map(r => r[2]), borderColor: '#e67e22', borderWidth: 1.2, pointRadius: 0, tension: 0.1, order: 2 },
+            { type: 'line', label: 'DEA', data: rows.map(r => r[3]), borderColor: '#8e44ad', borderWidth: 1.2, pointRadius: 0, tension: 0.1, order: 2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 14, boxHeight: 14 } },
+            tooltip: {
+              callbacks: {
+                title: items => items.length ? items[0].label : '',
+                label: function (ctx) {
+                  const v = ctx.parsed.y;
+                  if (v === null || v === undefined) return null;
+                  if (ctx.datasetIndex === 0) return 'MACD柱: ' + Number(v).toFixed(4);
+                  if (ctx.datasetIndex === 1) return 'DIF: ' + Number(v).toFixed(4);
+                  if (ctx.datasetIndex === 2) return 'DEA: ' + Number(v).toFixed(4);
+                  return null;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { offset: true, ticks: { maxTicksLimit: small ? 6 : 14, maxRotation: 45, font: axisFont }, grid: { display: false } },
+            y: Object.assign({ position: 'left', ticks: { font: axisFont, maxTicksLimit: 5, callback: v => Number(v).toFixed(3) }, grid: { color: 'rgba(0,0,0,0.06)' } }, fixedY)
+          }
+        }
+      });
+    }
+
+    // ===== MACD 页 时间窗口（与创红轮动同款交互，独立状态） =====
+    function mtwLabelsArr() {
+      return macdTwRows.length ? macdTwRows.map(r => r.date) : macdTwRetRows.map(r => r.date);
+    }
+    function mtwSetBtn(k) {
+      document.querySelectorAll('#mtwButtons .tw-btn').forEach(b => b.classList.toggle('active', b.dataset.range === String(k)));
+    }
+    function mtwOnDataLoaded(monthly, comparison) {
+      macdTwRows = monthly || [];
+      macdTwRetRows = comparison || [];
+      macdTwEnd = mtwLabelsArr().length - 1;
+      macdTwStart = 0;
+      mtwSetBtn('all');
+      mtwApply();
+    }
+    function mtwApply() {
+      const labels = mtwLabelsArr();
+      if (!labels.length) return;
+      if (macdTwEnd <= macdTwStart) { macdTwStart = 0; macdTwEnd = labels.length - 1; }
+      const n = labels.length - 1;
+      const l = macdTwStart / n * 100, r = macdTwEnd / n * 100;
+      document.getElementById('mtwWindow').style.left = l + '%';
+      document.getElementById('mtwWindow').style.width = Math.max(1, r - l) + '%';
+      document.getElementById('mtwStartLabel').textContent = labels[macdTwStart];
+      document.getElementById('mtwEndLabel').textContent = labels[macdTwEnd];
+      const s0 = macdTwStart, e0 = macdTwEnd;
+      if (macdChartInstance && macdTwRows.length && e0 < macdTwRows.length) {
+        const w1 = macdTwRows.slice(s0, e0 + 1);
+        macdChartInstance.data.labels = w1.map(r => r.date);
+        macdChartInstance.data.datasets[0].data = w1.map(r => r.close_512480);
+        macdChartInstance.data.datasets[1].data = w1.map(r => r.close_515450);
+        macdChartInstance.data.datasets[2].data = w1.map(r => r.hold_512480);
+        macdChartInstance.update('none');
+      }
+      if (macdReturnChartInstance && macdTwRetRows.length && e0 < macdTwRetRows.length) {
+        const w2 = macdTwRetRows.slice(s0, e0 + 1);
+        const b2 = w2[0];
+        macdReturnChartInstance.data.labels = w2.map(r => r.date);
+        macdReturnChartInstance.data.datasets[0].data = w2.map(r => r.strategy / b2.strategy);
+        macdReturnChartInstance.data.datasets[1].data = w2.map(r => r.e512480 / b2.e512480);
+        macdReturnChartInstance.data.datasets[2].data = w2.map(r => r.e515450 / b2.e515450);
+        macdReturnChartInstance.update('none');
+      }
+      mtwRenderStats(labels);
+    }
+    function mtwRenderStats(labels) {
+      const el = document.getElementById('mtwStats');
+      if (!el) return;
+      const s = macdTwStart, e = macdTwEnd;
+      const pct = (v) => (v > 0 ? '+' : '') + (v * 100).toFixed(1) + '%';
+      const cls = v => v >= 0 ? 'tw-up' : 'tw-down';
+      let html = '';
+      if (macdTwRows.length && s < macdTwRows.length && e < macdTwRows.length) {
+        const a = macdTwRows[s], b = macdTwRows[e];
+        const c1 = b.close_512480 / a.close_512480 - 1, c2 = b.close_515450 / a.close_515450 - 1;
+        html += `<b>${labels[s]} ~ ${labels[e]}</b>（${e - s + 1}个月）｜512480（前复权） <span class="${cls(c1)}">${pct(c1)}</span>（${a.close_512480.toFixed(3)}→${b.close_512480.toFixed(3)}）｜515450（后复权·分红再投） <span class="${cls(c2)}">${pct(c2)}</span>（${a.close_515450.toFixed(3)}→${b.close_515450.toFixed(3)}）｜期末持仓 <b>${b.hold_512480 === 100 ? '512480' : '515450'}</b><br>`;
+      }
+      if (macdTwRetRows.length && s < macdTwRetRows.length && e < macdTwRetRows.length) {
+        const a = macdTwRetRows[s], b = macdTwRetRows[e];
+        const st = b.strategy / a.strategy - 1, m1 = b.e512480 / a.e512480 - 1, m2 = b.e515450 / a.e515450 - 1;
+        html += `区间收益：本策略 <span class="${cls(st)}">${pct(st)}</span>｜512480 <span class="${cls(m1)}">${pct(m1)}</span>｜515450 <span class="${cls(m2)}">${pct(m2)}</span>`;
+      }
+      el.innerHTML = html || '暂无数据';
+    }
+
+    (function mtwInitDrag() {
+      const track = document.getElementById('mtwTrack');
+      if (!track) return;
+      let mode = null, grabFrac = 0, startS = 0, startE = 0;
+      const MIN_SPAN = 2;
+      const fracOf = e => { const rect = track.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)); };
+      const idxOf = e => Math.round(fracOf(e) * (mtwLabelsArr().length - 1));
+      track.addEventListener('pointerdown', e => {
+        if (!mtwLabelsArr().length) return;
+        const t = e.target;
+        if (t.id === 'mtwLeft') mode = 'left';
+        else if (t.id === 'mtwRight') mode = 'right';
+        else {
+          mode = 'move';
+          const idx = idxOf(e);
+          const span = macdTwEnd - macdTwStart;
+          if (idx < macdTwStart || idx > macdTwEnd) {
+            let s0 = Math.round(idx - span / 2);
+            s0 = Math.max(0, Math.min(s0, mtwLabelsArr().length - 1 - span));
+            macdTwStart = s0; macdTwEnd = s0 + span;
+            mtwSetBtn('custom');
+            mtwApply();
+          }
+          grabFrac = fracOf(e);
+          startS = macdTwStart; startE = macdTwEnd;
+        }
+        track.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+      track.addEventListener('pointermove', e => {
+        if (!mode) return;
+        const n = mtwLabelsArr().length - 1;
+        if (mode === 'left') macdTwStart = Math.max(0, Math.min(idxOf(e), macdTwEnd - MIN_SPAN));
+        else if (mode === 'right') macdTwEnd = Math.min(n, Math.max(idxOf(e), macdTwStart + MIN_SPAN));
+        else {
+          const d = Math.round(fracOf(e) * n - grabFrac * n);
+          const span = startE - startS;
+          let s0 = Math.max(0, Math.min(startS + d, n - span));
+          macdTwStart = s0; macdTwEnd = s0 + span;
+        }
+        mtwSetBtn('custom');
+        mtwApply();
+      });
+      const up = () => { mode = null; };
+      track.addEventListener('pointerup', up);
+      track.addEventListener('pointercancel', up);
+    })();
+
+    document.getElementById('mtwButtons').addEventListener('click', e => {
+      const b = e.target.closest('.tw-btn');
+      if (!b) return;
+      const labels = mtwLabelsArr();
+      if (!labels.length) return;
+      const k = b.dataset.range;
+      macdTwEnd = labels.length - 1;
+      if (k === 'all') macdTwStart = 0;
+      else macdTwStart = Math.max(0, macdTwEnd - (parseInt(k, 10) - 1));
+      mtwSetBtn(k);
+      mtwApply();
+    });
+
+    document.getElementById('mdRangeBtns').addEventListener('click', e => {
+      const b = e.target.closest('.tw-btn');
+      if (!b) return;
+      macdIndicatorRange = b.dataset.range;
+      document.querySelectorAll('#mdRangeBtns .tw-btn').forEach(x => x.classList.toggle('active', x === b));
+      if (macdData && macdData.daily_macd) renderMacdIndicatorChart(macdData.daily_macd);
+    });
 
     // 渲染所有数据
     function renderAll(data) {
@@ -3456,19 +4115,33 @@
       if (tab === currentTab && !force) return;
       currentTab = tab;
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+      const tabBtn = document.querySelector(`.tab[data-tab="${tab}"]`);
+      if (tabBtn) tabBtn.classList.add('active');   // 已作废页签（t0/cybt0）没有页签按钮，不报错
       // 销毁旧图表
       if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
       if (returnChartInstance) { returnChartInstance.destroy(); returnChartInstance = null; }
       if (ratioChartInstance) { ratioChartInstance.destroy(); ratioChartInstance = null; }
+      if (macdChartInstance) { macdChartInstance.destroy(); macdChartInstance = null; }
+      if (macdPriceChartInstance) { macdPriceChartInstance.destroy(); macdPriceChartInstance = null; }
+      if (macdMacdChartInstance) { macdMacdChartInstance.destroy(); macdMacdChartInstance = null; }
+      if (macdReturnChartInstance) { macdReturnChartInstance.destroy(); macdReturnChartInstance = null; }
 
       const isT0 = tab === 't0';
       const isCybT0 = tab === 'cybt0';
       const isKcbT0 = tab === 'kcbt0';
-      document.getElementById('rotationContent').style.display = (isT0 || isCybT0 || isKcbT0) ? 'none' : 'block';
+      const isMacd = tab === 'macd';
+      document.getElementById('rotationContent').style.display = (isT0 || isCybT0 || isKcbT0 || isMacd) ? 'none' : 'block';
       document.getElementById('t0Content').style.display = isT0 ? 'block' : 'none';
       document.getElementById('cybt0Content').style.display = isCybT0 ? 'block' : 'none';
       document.getElementById('kcbt0Content').style.display = isKcbT0 ? 'block' : 'none';
+      document.getElementById('macdContent').style.display = isMacd ? 'block' : 'none';
+
+      if (isMacd) {
+        document.getElementById('headerTitle').textContent = 'MACD半红轮动（512480 ⇄ 515450）';
+        document.getElementById('headerDesc').innerHTML = '只看 512480 日线 MACD(12,26,9)：金叉次日开盘满仓 512480，死叉次日开盘满仓换 515450；持有 515450 期间不看指标，不设止损止盈，等下一个金叉再换回';
+        if (macdData) renderMacdAll(macdData);
+        return;
+      }
 
       if (isT0) {
         document.getElementById('headerTitle').textContent = '红利做T（515180 日内高抛低吸）';
@@ -3547,18 +4220,20 @@
 
         cybData = data;
         kcbData = data.kcb;
+        macdData = data.macd;
         t0Data = data.t0;
         t0Bench = (t0Data && t0Data.bench) ? t0Data.bench : null;
         cybT0Data = data.t0_cyb;
         kcbT0Data = data.t0_kcb;
         delete cybData.kcb;
+        delete cybData.macd;
 
         document.getElementById('loading').style.display = 'none';
         document.getElementById('content').style.display = 'block';
 
-        // 默认打开页签为「红利做T」；若 t0 数据缺失则回退渲染创业板轮动
-        if (t0Data) {
-          switchTab('t0', true);
+        // 默认打开页签为「MACD半红轮动」；若缺失则回退创业板/红利
+        if (macdData) {
+          switchTab('macd', true);
         } else {
           renderAll(cybData);
         }

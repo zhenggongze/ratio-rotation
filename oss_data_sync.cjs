@@ -57,7 +57,10 @@ const DATA_FILES = [
   't0/588000_5min_pytdx.json',
   't0/kcb_backtest.json',
   't0/t0_signal_kcb.json',
-  't0/t0_daily_kcb.json'
+  't0/t0_daily_kcb.json',
+  // MACD半红轮动（512480/515450）：原始行情 + 引擎产物，供 CI 导出前端与次日早盘工作流复用
+  'macd_data.json',
+  'macd_rotation_data.json'
 ];
 
 // 只读大文件（CI 里仅下载用于回测，不会被任何脚本修改）：

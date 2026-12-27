@@ -1,65 +1,65 @@
 {
-  "date": "20261126",
-  "generated_at": "2026-11-26T08:01:05.955Z",
+  "date": "20261225",
+  "generated_at": "2026-12-25T08:00:58.707Z",
   "signal": {
-    "mom10": -0.0044,
-    "mom10_pct": -0.44,
+    "mom10": 0.0139,
+    "mom10_pct": 1.39,
     "trigger": false,
     "mode": "做T",
     "note": "昨日 mom10 未超5%，今日半仓做T"
   },
   "detail": {
-    "signal_date": "20261126",
+    "signal_date": "20261225",
     "prev_mode": "做T",
-    "prev_date": "20261126",
-    "close_now": 1.357,
-    "close_10ago": 1.363,
-    "mom10_pct": -0.44,
+    "prev_date": "20261225",
+    "close_now": 1.388,
+    "close_10ago": 1.369,
+    "mom10_pct": 1.39,
     "threshold_pct": 5,
-    "gap_pct": -5.44,
+    "gap_pct": -3.61,
     "next_mode": "做T",
-    "next_floor_price": 1.433,
-    "drop_to_switch_pct": -5.6,
+    "next_floor_price": 1.458,
+    "drop_to_switch_pct": -5.04,
     "trend": [
       {
-        "date": "20261113",
-        "mom10_pct": -1.3
+        "date": "20261214",
+        "mom10_pct": 2.66
       },
       {
-        "date": "20261116",
-        "mom10_pct": 0
+        "date": "20261215",
+        "mom10_pct": 2.2
       },
       {
-        "date": "20261117",
-        "mom10_pct": -0.65
+        "date": "20261216",
+        "mom10_pct": 2.29
       },
       {
-        "date": "20261118",
-        "mom10_pct": -0.22
+        "date": "20261217",
+        "mom10_pct": 1.63
       },
       {
-        "date": "20261119",
-        "mom10_pct": 0.59
+        "date": "20261218",
+        "mom10_pct": 2.75
       },
       {
-        "date": "20261120",
-        "mom10_pct": -0.07
+        "date": "20261221",
+        "mom10_pct": 0.81
       },
       {
-        "date": "20261123",
-        "mom10_pct": -1.6
+        "date": "20261222",
+        "mom10_pct": 0.58
       },
       {
-        "date": "20261124",
-        "mom10_pct": -1.53
+        "date": "20261223",
+        "mom10_pct": 1.68
       },
       {
-        "date": "20261125",
-        "mom10_pct": -1.75
+        "date": "20261224",
+        "mom10_pct": 0.73
       },
       {
-        "date": "20261126",
-        "mom10_pct": -0.44
+        "date": "20261225",
+        "mom10_pct": 1.39
       }
     ]
   }

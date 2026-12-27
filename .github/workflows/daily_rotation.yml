@@ -102,6 +102,20 @@ jobs:
         run: |
           node t0_mom10.cjs
 
+      - name: 更新 MACD半红轮动数据（512480/515450 复权日线 → macd_rotation_data.json）
+        # 失败不阻断主流水线：引擎若读取旧 macd_data.json 生成的仍是上次交易日数据，其他页签照常部署
+        continue-on-error: true
+        if: ${{ steps.check_td.outputs.is_td == 'true' && ! inputs.skip_pipeline }}
+        run: |
+          node workflow_logger.cjs --record "MACD半红轮动" "running"
+          node fetch_macd_data.cjs && node macd_engine.cjs
+          rc=$?
+          if [ $rc -ne 0 ]; then
+            node workflow_logger.cjs --record "MACD半红轮动" "failure" "exit=$rc"
+            exit $rc
+          fi
+          node workflow_logger.cjs --record "MACD半红轮动" "success"
+
       - name: 运行每日任务（采集数据+信号判定+收益计算+推送）
         if: ${{ steps.check_td.outputs.is_td == 'true' && ! inputs.skip_pipeline && (inputs.force_refresh || steps.id_check.outcome != 'success') }}
         run: |

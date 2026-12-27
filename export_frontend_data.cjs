@@ -201,6 +201,65 @@ function buildFrontendDims(data, cfg) {
 }
 
 // ============================================================
+// MACD半红轮动（512480/515450）前端数据
+// 来源：data/macd_rotation_data.json（由 macd_engine.cjs 生成）
+// ============================================================
+function buildMacdDims() {
+  const f = path.join(config.dataDir, 'macd_rotation_data.json');
+  if (!fs.existsSync(f)) return null;
+  let md;
+  try { md = JSON.parse(fs.readFileSync(f, 'utf-8')); } catch (e) { return null; }
+  const recs = md.daily_records || [];
+  if (!recs.length) return null;
+  const recent_daily = recs.slice(-60).map(r => ({
+    date: r.date,
+    close_512480: r.close_512480,
+    close_515450: r.close_515450,
+    dif: r.dif,
+    dea: r.dea,
+    hist: r.hist,
+    cross: r.cross,
+    holding: r.holding,
+    daily_ret: +(r.daily_ret * 100).toFixed(2)
+  })).reverse();
+  const recent_trades = (md.trade_log || []).slice(-30).map(t => ({
+    signal_date: t.signal_date,
+    exec_date: t.exec_date,
+    cross: t.cross,
+    direction: t.direction,
+    trade_ret: t.trade_ret != null ? +(t.trade_ret * 100).toFixed(2) : null,
+    is_open: !!t.is_open,
+    exit_date: t.exit_date || null,
+    note: t.note || ''
+  })).reverse();
+  // 日线 MACD 序列（紧凑格式）：[date, close512480, dif, dea, hist, cross(1金叉/-1死叉/0), holding(1=512480/0=515450/-1=现金)]
+  const daily_macd = recs.map(r => [
+    r.date, r.close_512480, r.dif, r.dea, r.hist,
+    r.cross === 'GOLD' ? 1 : (r.cross === 'DEAD' ? -1 : 0),
+    r.holding === '512480' ? 1 : (r.holding === '515450' ? 0 : -1)
+  ]);
+  return {
+    config: md.config,
+    total_metrics: md.total_metrics,
+    current_status: md.current_status,
+    monthly_chart: md.monthly_chart,
+    return_comparison: md.return_comparison,
+    yearly_returns: (md.yearly_stats || []).map(y => ({
+      year: y.year,
+      annual_ret: +(y.annual_ret * 100).toFixed(2),
+      max_drawdown: +(y.max_drawdown * 100).toFixed(2),
+      trade_count: y.trade_count,
+      ret_512480: +(y.ret_512480 * 100).toFixed(1),
+      ret_515450: +(y.ret_515450 * 100).toFixed(1),
+      summary: y.summary
+    })),
+    recent_trades,
+    recent_daily,
+    daily_macd
+  };
+}
+
+// ============================================================
 // 主导出函数
 // ============================================================
 function exportFrontendData() {
@@ -211,6 +270,8 @@ function exportFrontendData() {
     return { success: false, error: '无数据' };
   }
   const cybDims = buildFrontendDims(cybData, config);
+  // MACD半红轮动（512480/515450）数据
+  const macdDims = buildMacdDims();
 
   // 科创50数据
   const kcbData = loadData(config.kcb.dataFile, getKcbStrategyConfig());
@@ -406,6 +467,7 @@ function exportFrontendData() {
     generated_at: new Date().toISOString(),
     ...cybDims,
     kcb: kcbDims,
+    macd: macdDims,
     t0: t0Dims,
     t0_cyb: t0CybDims,
     t0_kcb: t0KcbDims
@@ -427,6 +489,12 @@ function exportFrontendData() {
     console.log(`  科创50: 年化${kcbDims.total_metrics.annual_ret}%`);
   } else {
     console.log(`  科创50: 无数据（需运行 init-history-kcb）`);
+  }
+  if (macdDims) {
+    const mm = macdDims.total_metrics;
+    console.log(`  MACD半红轮动: 累计${(mm.total_ret * 100).toFixed(2)}% 年化${(mm.annual_ret * 100).toFixed(2)}% 最大回撤${(mm.max_drawdown * 100).toFixed(2)}% 换仓${mm.trade_count}次`);
+  } else {
+    console.log(`  MACD半红轮动: 无数据（先运行 node macd_engine.cjs）`);
   }
   if (t0Backtest) {
     const s = t0Backtest.summary;
