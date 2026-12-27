@@ -34,9 +34,12 @@ function fetchJson(url) {
   });
 }
 
+// 抓取结束年：取北京时间当前年份（至少到 2026），跨年后自动多抓新年份，保证每日滚动更新
+const LAST_YEAR = Math.max(2026, new Date(Date.now() + 8 * 3600 * 1000).getUTCFullYear());
+
 async function fetchYear(code, year, fq) {
   const start = year + '-01-01';
-  const end = year === '2026' ? '2026-12-31' : year + '-12-31';
+  const end = year + '-12-31';
   const url = `https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=${code},day,${start},${end},640,${fq}`;
   const d = await fetchJson(url);
   const k = d.data && d.data[code];
@@ -63,14 +66,15 @@ async function fetchSeries(code, fq, fromYear, toYear) {
 
 (async () => {
   console.log('抓取 512480 后复权 / 不复权日线 ...');
-  const e512480_hfq = await fetchSeries('sh512480', 'hfq', 2019, 2026);
-  const e512480_bfq = await fetchSeries('sh512480', '', 2019, 2026);
+  console.log('抓取年份: 2019 ~', LAST_YEAR);
+  const e512480_hfq = await fetchSeries('sh512480', 'hfq', 2019, LAST_YEAR);
+  const e512480_bfq = await fetchSeries('sh512480', '', 2019, LAST_YEAR);
   console.log('  512480 hfq:', e512480_hfq.length, '条', e512480_hfq[0].date, '~', e512480_hfq[e512480_hfq.length - 1].date);
   console.log('  512480 bfq:', e512480_bfq.length, '条', e512480_bfq[0].date, '~', e512480_bfq[e512480_bfq.length - 1].date);
 
   console.log('抓取 515450 后复权 / 不复权日线 ...');
-  const e515450_hfq = await fetchSeries('sh515450', 'hfq', 2020, 2026);
-  const e515450_bfq = await fetchSeries('sh515450', '', 2020, 2026);
+  const e515450_hfq = await fetchSeries('sh515450', 'hfq', 2020, LAST_YEAR);
+  const e515450_bfq = await fetchSeries('sh515450', '', 2020, LAST_YEAR);
   console.log('  515450 hfq:', e515450_hfq.length, '条', e515450_hfq[0].date, '~', e515450_hfq[e515450_hfq.length - 1].date);
   console.log('  515450 bfq:', e515450_bfq.length, '条', e515450_bfq[0].date, '~', e515450_bfq[e515450_bfq.length - 1].date);
 
